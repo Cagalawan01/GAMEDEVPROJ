@@ -61,6 +61,46 @@ public class SchoolPrologueController : MonoBehaviour
     private bool isFreeView = false;
     private Coroutine dialogueFadeCoroutine;
 
+    // Blue flower item (inside Memorial Poster inspection) & Item Tutorial 1 prompt
+    private Button blueFlowerInspectButton;
+    private Image blueFlowerGoldGlow;
+    private GameObject flowerChoiceBar;
+    private bool isPendingFlowerChoice = false;
+    private bool hasCollectedBlueFlower = false;
+    private bool hasShownFlowerTutorial = false;
+    private bool isInspectingMemorialPoster = false;
+    private RectTransform tutorialPromptRect;
+    private CanvasGroup tutorialPromptCg;
+    private TextMeshProUGUI tutorialTitleText;
+    private TextMeshProUGUI tutorialBodyText;
+    private TextMeshProUGUI tutorialTrackerText;
+    private RectTransform tutorialCheckBadge;
+    private RectTransform tutorialTickShort;
+    private RectTransform tutorialTickLong;
+    private Coroutine tutorialAnimCoroutine;
+    private Coroutine checkAnimCoroutine;
+    private Coroutine swapImageCoroutine;
+    private int activeTutorialStep = 0; // 0 = none, 1 = Take, 2 = Bag
+    private bool hasCompletedBagTutorial = false;
+
+    // Bag icon & 8-slot inventory modal
+    private Button bagIconButton;
+    private TextMeshProUGUI bagBadgeText;
+    private GameObject bagPanel;
+    private CanvasGroup bagPanelCg;
+    private RectTransform bagWindowRect;
+    private Coroutine bagAnimCoroutine;
+    private Coroutine slotSelectAnimCoroutine;
+    private readonly Image[] bagSlotIcons = new Image[8];
+    private readonly TextMeshProUGUI[] bagSlotNames = new TextMeshProUGUI[8];
+    private readonly Image[] bagSlotSelectedBorders = new Image[8];
+    private int selectedBagSlot = -1;
+    private TextMeshProUGUI bagExamineTitle;
+    private TextMeshProUGUI bagExamineDesc;
+    private readonly System.Collections.Generic.List<string> bagItems = new System.Collections.Generic.List<string>();
+
+    private const string BLUE_FLOWER_PICKUP_DIALOGUE = "Adrian said to bring one. It's already here, as if someone expected me";
+
     public int CurrentLineIndex => currentLineIndex;
     public string CurrentSaveChapterName => "Chapter I — The Long Walk In";
 
@@ -256,6 +296,7 @@ public class SchoolPrologueController : MonoBehaviour
     public bool IsInspectOrPopupOpen()
     {
         if (isInspectingMemorial) return true;
+        if (bagPanel != null && bagPanel.activeSelf) return true;
         if (saveArchiveMenu != null && saveArchiveMenu.IsOpen) return true;
         if (settingsMenu != null && settingsMenu.gameObject.activeInHierarchy)
         {
@@ -654,6 +695,1193 @@ public class SchoolPrologueController : MonoBehaviour
             closeInspectButton.onClick.RemoveAllListeners();
             closeInspectButton.onClick.AddListener(CloseMemorialInspect);
         }
+
+        EnsureBlueFlowerInspectSpot();
+        EnsureTutorialPromptBox();
+        EnsureBagUI();
+    }
+
+    private void EnsureBlueFlowerInspectSpot()
+    {
+        if (memorialInspectCanvasGroup == null) return;
+
+        Transform existing = memorialInspectCanvasGroup.transform.Find("BlueFlowerInspectSpot");
+        if (existing != null)
+        {
+            RectTransform er = existing.GetComponent<RectTransform>();
+            if (er != null)
+            {
+                er.anchorMin = new Vector2(0.362f, 0.312f);
+                er.anchorMax = new Vector2(0.412f, 0.372f);
+                er.offsetMin = new Vector2(148f, 40f);
+                er.offsetMax = new Vector2(148f, 40f);
+            }
+            blueFlowerInspectButton = existing.GetComponent<Button>();
+            Transform glowTf = existing.Find("GoldGlow");
+            if (glowTf != null) blueFlowerGoldGlow = glowTf.GetComponent<Image>();
+            if (blueFlowerInspectButton != null)
+            {
+                blueFlowerInspectButton.onClick.RemoveAllListeners();
+                blueFlowerInspectButton.onClick.AddListener(OnBlueFlowerClicked);
+            }
+            return;
+        }
+
+        Sprite flowerSprite = LoadResourceSprite("blue_flower_item");
+        Sprite haloSprite = LoadResourceSprite("inspect_halo_glow");
+
+        GameObject flowerObj = new GameObject("BlueFlowerInspectSpot", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+        flowerObj.transform.SetParent(memorialInspectCanvasGroup.transform, false);
+        flowerObj.transform.SetAsLastSibling();
+
+        // Positioned to match Inspector offsets (Left 148, Top -40, Right -148, Bottom 40)
+        RectTransform fr = flowerObj.GetComponent<RectTransform>();
+        fr.anchorMin = new Vector2(0.362f, 0.312f);
+        fr.anchorMax = new Vector2(0.412f, 0.372f);
+        fr.offsetMin = new Vector2(148f, 40f);
+        fr.offsetMax = new Vector2(148f, 40f);
+
+        // Gold glow behind the blue flower
+        GameObject glowObj = new GameObject("GoldGlow", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        glowObj.transform.SetParent(flowerObj.transform, false);
+        RectTransform gr = glowObj.GetComponent<RectTransform>();
+        gr.anchorMin = new Vector2(-0.35f, -0.35f);
+        gr.anchorMax = new Vector2(1.35f, 1.35f);
+        gr.offsetMin = Vector2.zero;
+        gr.offsetMax = Vector2.zero;
+
+        blueFlowerGoldGlow = glowObj.GetComponent<Image>();
+        blueFlowerGoldGlow.sprite = haloSprite;
+        blueFlowerGoldGlow.preserveAspect = true;
+        blueFlowerGoldGlow.color = new Color(1f, 0.85f, 0.30f, 0.85f);
+        blueFlowerGoldGlow.raycastTarget = false;
+
+        Image fImg = flowerObj.GetComponent<Image>();
+        fImg.sprite = flowerSprite;
+        fImg.type = Image.Type.Simple;
+        fImg.preserveAspect = true;
+        fImg.color = Color.white;
+        fImg.raycastTarget = true;
+
+        blueFlowerInspectButton = flowerObj.GetComponent<Button>();
+        blueFlowerInspectButton.targetGraphic = fImg;
+        ColorBlock cb = blueFlowerInspectButton.colors;
+        cb.normalColor = Color.white;
+        cb.highlightedColor = new Color(1.18f, 1.18f, 1.25f, 1f);
+        cb.pressedColor = new Color(0.85f, 0.85f, 0.85f, 1f);
+        blueFlowerInspectButton.colors = cb;
+        blueFlowerInspectButton.onClick.AddListener(OnBlueFlowerClicked);
+
+        flowerObj.SetActive(false);
+
+        EnsureFlowerChoiceBar();
+    }
+
+    private void EnsureFlowerChoiceBar()
+    {
+        if (memorialInspectCanvasGroup == null) return;
+        Transform existing = memorialInspectCanvasGroup.transform.Find("FlowerChoiceBar");
+        if (existing != null)
+        {
+            flowerChoiceBar = existing.gameObject;
+            return;
+        }
+
+        TMP_FontAsset font = Resources.Load<TMP_FontAsset>("Fonts & Materials/LiberationSans SDF");
+
+        flowerChoiceBar = new GameObject("FlowerChoiceBar", typeof(RectTransform));
+        flowerChoiceBar.transform.SetParent(memorialInspectCanvasGroup.transform, false);
+        flowerChoiceBar.transform.SetAsLastSibling();
+
+        RectTransform barRect = flowerChoiceBar.GetComponent<RectTransform>();
+        barRect.anchorMin = new Vector2(0.36f, 0.308f);
+        barRect.anchorMax = new Vector2(0.64f, 0.368f);
+        barRect.offsetMin = Vector2.zero;
+        barRect.offsetMax = Vector2.zero;
+
+        Button MakeChoiceBtn(string name, string label, Vector2 aMin, Vector2 aMax, Color bgCol, Color outlineCol)
+        {
+            GameObject bObj = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button), typeof(Outline));
+            bObj.transform.SetParent(flowerChoiceBar.transform, false);
+            RectTransform br = bObj.GetComponent<RectTransform>();
+            br.anchorMin = aMin;
+            br.anchorMax = aMax;
+            br.offsetMin = Vector2.zero;
+            br.offsetMax = Vector2.zero;
+
+            bObj.GetComponent<Image>().color = bgCol;
+            Outline ol = bObj.GetComponent<Outline>();
+            ol.effectColor = outlineCol;
+            ol.effectDistance = new Vector2(1.5f, -1.5f);
+
+            GameObject tObj = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+            tObj.transform.SetParent(bObj.transform, false);
+            RectTransform tr = tObj.GetComponent<RectTransform>();
+            tr.anchorMin = Vector2.zero;
+            tr.anchorMax = Vector2.one;
+            tr.offsetMin = Vector2.zero;
+            tr.offsetMax = Vector2.zero;
+
+            TextMeshProUGUI tmp = tObj.GetComponent<TextMeshProUGUI>();
+            tmp.text = label;
+            if (font != null) tmp.font = font;
+            tmp.fontSize = 18;
+            tmp.fontStyle = FontStyles.Bold;
+            tmp.alignment = TextAlignmentOptions.Center;
+            tmp.color = Color.white;
+            tmp.raycastTarget = false;
+
+            Button btn = bObj.GetComponent<Button>();
+            btn.navigation = new Navigation { mode = Navigation.Mode.None };
+            ColorBlock cb = btn.colors;
+            cb.normalColor = Color.white;
+            cb.highlightedColor = new Color(1.18f, 1.18f, 1.22f, 1f);
+            cb.pressedColor = new Color(0.82f, 0.82f, 0.85f, 1f);
+            btn.colors = cb;
+            return btn;
+        }
+
+        Button takeBtn = MakeChoiceBtn(
+            "TakeButton",
+            "Take",
+            new Vector2(0.02f, 0f),
+            new Vector2(0.47f, 1f),
+            new Color(0.76f, 0.34f, 0.44f, 0.96f),
+            new Color(0.96f, 0.84f, 0.54f, 0.95f));
+        takeBtn.onClick.AddListener(OnTakeFlowerClicked);
+
+        Button dismissBtn = MakeChoiceBtn(
+            "DismissButton",
+            "Dismiss",
+            new Vector2(0.53f, 0f),
+            new Vector2(0.98f, 1f),
+            new Color(0.26f, 0.16f, 0.22f, 0.94f),
+            new Color(0.82f, 0.68f, 0.46f, 0.85f));
+        dismissBtn.onClick.AddListener(OnDismissFlowerClicked);
+
+        flowerChoiceBar.SetActive(false);
+    }
+
+    private void EnsureTutorialPromptBox()
+    {
+        Transform existing = transform.Find("ItemTutorialPrompt");
+        if (existing != null)
+        {
+            tutorialPromptRect = existing.GetComponent<RectTransform>();
+            tutorialPromptCg = existing.GetComponent<CanvasGroup>();
+            Transform titleTf = existing.Find("TitleText");
+            if (titleTf != null) tutorialTitleText = titleTf.GetComponent<TextMeshProUGUI>();
+            Transform bodyTf = existing.Find("BodyText");
+            if (bodyTf != null) tutorialBodyText = bodyTf.GetComponent<TextMeshProUGUI>();
+            Transform countPillTf = existing.Find("CountPill");
+            if (countPillTf != null)
+            {
+                Transform trackerTf = countPillTf.Find("TrackerText");
+                if (trackerTf != null) tutorialTrackerText = trackerTf.GetComponent<TextMeshProUGUI>();
+            }
+            return;
+        }
+
+        TMP_FontAsset font = Resources.Load<TMP_FontAsset>("Fonts & Materials/LiberationSans SDF");
+        Sprite frameSprite = LoadResourceSprite("tutorial_prompt_frame");
+
+        GameObject boxObj = new GameObject("ItemTutorialPrompt", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(CanvasGroup));
+        boxObj.transform.SetParent(transform, false);
+        if (memorialInspectCanvasGroup != null)
+        {
+            boxObj.transform.SetSiblingIndex(memorialInspectCanvasGroup.transform.GetSiblingIndex() + 1);
+        }
+
+        tutorialPromptRect = boxObj.GetComponent<RectTransform>();
+        tutorialPromptRect.anchorMin = new Vector2(1f, 1f);
+        tutorialPromptRect.anchorMax = new Vector2(1f, 1f);
+        tutorialPromptRect.pivot = new Vector2(1f, 1f);
+        tutorialPromptRect.anchoredPosition = new Vector2(610f, -18f);
+        tutorialPromptRect.sizeDelta = new Vector2(570f, 250f);
+
+        Image bgImg = boxObj.GetComponent<Image>();
+        if (frameSprite != null)
+        {
+            bgImg.sprite = frameSprite;
+            bgImg.type = Image.Type.Simple;
+            bgImg.preserveAspect = true;
+            bgImg.color = Color.white;
+        }
+        else
+        {
+            bgImg.color = new Color(0.58f, 0.34f, 0.40f, 0.96f);
+        }
+        bgImg.raycastTarget = false;
+
+        tutorialPromptCg = boxObj.GetComponent<CanvasGroup>();
+        tutorialPromptCg.alpha = 0f;
+        tutorialPromptCg.interactable = false;
+        tutorialPromptCg.blocksRaycasts = false;
+
+        // Title inside top-left pink ribbon: ITEM TUTORIAL 1: Take
+        GameObject titleObj = new GameObject("TitleText", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+        titleObj.transform.SetParent(boxObj.transform, false);
+        RectTransform tr = titleObj.GetComponent<RectTransform>();
+        tr.anchorMin = new Vector2(0.158f, 0.650f);
+        tr.anchorMax = new Vector2(0.600f, 0.760f);
+        tr.offsetMin = Vector2.zero;
+        tr.offsetMax = Vector2.zero;
+
+        tutorialTitleText = titleObj.GetComponent<TextMeshProUGUI>();
+        tutorialTitleText.text = "ITEM TUTORIAL 1: Take";
+        if (font != null) tutorialTitleText.font = font;
+        tutorialTitleText.fontSize = 18;
+        tutorialTitleText.fontStyle = FontStyles.Bold;
+        tutorialTitleText.alignment = TextAlignmentOptions.MidlineLeft;
+        tutorialTitleText.color = new Color(1f, 0.94f, 0.76f, 1f);
+        tutorialTitleText.raycastTarget = false;
+
+        Outline titleShadow = titleObj.AddComponent<Outline>();
+        titleShadow.effectColor = new Color(0.32f, 0.12f, 0.16f, 0.92f);
+        titleShadow.effectDistance = new Vector2(1.2f, -1.2f);
+
+        // Body text
+        GameObject bodyObj = new GameObject("BodyText", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+        bodyObj.transform.SetParent(boxObj.transform, false);
+        RectTransform br = bodyObj.GetComponent<RectTransform>();
+        br.anchorMin = new Vector2(0.075f, 0.365f);
+        br.anchorMax = new Vector2(0.895f, 0.605f);
+        br.offsetMin = Vector2.zero;
+        br.offsetMax = Vector2.zero;
+
+        tutorialBodyText = bodyObj.GetComponent<TextMeshProUGUI>();
+        tutorialBodyText.text = "A gold glow appears beneath the poster. Click the blue flower to take it.";
+        if (font != null) tutorialBodyText.font = font;
+        tutorialBodyText.fontSize = 18;
+        tutorialBodyText.fontStyle = FontStyles.Bold;
+        tutorialBodyText.textWrappingMode = TextWrappingModes.Normal;
+        tutorialBodyText.alignment = TextAlignmentOptions.TopLeft;
+        tutorialBodyText.color = Color.white;
+        tutorialBodyText.raycastTarget = false;
+
+        Outline bodyShadow = bodyObj.AddComponent<Outline>();
+        bodyShadow.effectColor = new Color(0.28f, 0.12f, 0.16f, 0.95f);
+        bodyShadow.effectDistance = new Vector2(1.2f, -1.2f);
+
+        // "Required" label inside left half of bottom-right cream pill
+        GameObject reqLabelObj = new GameObject("RequiredLabel", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+        reqLabelObj.transform.SetParent(boxObj.transform, false);
+        RectTransform rlr = reqLabelObj.GetComponent<RectTransform>();
+        rlr.anchorMin = new Vector2(0.610f, 0.242f);
+        rlr.anchorMax = new Vector2(0.762f, 0.352f);
+        rlr.offsetMin = Vector2.zero;
+        rlr.offsetMax = Vector2.zero;
+
+        TextMeshProUGUI reqLabelTmp = reqLabelObj.GetComponent<TextMeshProUGUI>();
+        reqLabelTmp.text = "Required";
+        if (font != null) reqLabelTmp.font = font;
+        reqLabelTmp.fontSize = 16;
+        reqLabelTmp.fontStyle = FontStyles.Bold;
+        reqLabelTmp.alignment = TextAlignmentOptions.Center;
+        reqLabelTmp.color = new Color(0.38f, 0.16f, 0.20f, 1f);
+        reqLabelTmp.raycastTarget = false;
+
+        // "0/1" -> "1/1" aligned directly inside the frame's baked-in inset rose pill
+        GameObject countPillObj = new GameObject("CountPill", typeof(RectTransform));
+        countPillObj.transform.SetParent(boxObj.transform, false);
+        RectTransform cpr = countPillObj.GetComponent<RectTransform>();
+        cpr.anchorMin = new Vector2(0.768f, 0.252f);
+        cpr.anchorMax = new Vector2(0.855f, 0.332f);
+        cpr.offsetMin = Vector2.zero;
+        cpr.offsetMax = Vector2.zero;
+
+        GameObject trackerObj = new GameObject("TrackerText", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+        trackerObj.transform.SetParent(countPillObj.transform, false);
+        RectTransform tkr = trackerObj.GetComponent<RectTransform>();
+        tkr.anchorMin = Vector2.zero;
+        tkr.anchorMax = Vector2.one;
+        tkr.offsetMin = Vector2.zero;
+        tkr.offsetMax = Vector2.zero;
+
+        tutorialTrackerText = trackerObj.GetComponent<TextMeshProUGUI>();
+        tutorialTrackerText.text = "0/1";
+        if (font != null) tutorialTrackerText.font = font;
+        tutorialTrackerText.fontSize = 15;
+        tutorialTrackerText.fontStyle = FontStyles.Bold;
+        tutorialTrackerText.alignment = TextAlignmentOptions.Center;
+        tutorialTrackerText.color = Color.white;
+        tutorialTrackerText.raycastTarget = false;
+
+        // Animated Checkmark Badge beside the Required pill
+        GameObject checkObj = new GameObject("CheckBadge", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Outline));
+        checkObj.transform.SetParent(boxObj.transform, false);
+        tutorialCheckBadge = checkObj.GetComponent<RectTransform>();
+        tutorialCheckBadge.anchorMin = new Vector2(0.900f, 0.292f);
+        tutorialCheckBadge.anchorMax = new Vector2(0.900f, 0.292f);
+        tutorialCheckBadge.pivot = new Vector2(0.5f, 0.5f);
+        tutorialCheckBadge.anchoredPosition = Vector2.zero;
+        tutorialCheckBadge.sizeDelta = new Vector2(24f, 24f);
+        tutorialCheckBadge.localScale = Vector3.zero;
+
+        checkObj.GetComponent<Image>().color = new Color(0.18f, 0.66f, 0.46f, 1f);
+        Outline cOl = checkObj.GetComponent<Outline>();
+        cOl.effectColor = new Color(0.96f, 0.86f, 0.56f, 0.95f);
+        cOl.effectDistance = new Vector2(1.2f, -1.2f);
+
+        GameObject tick1 = new GameObject("TickShort", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        tick1.transform.SetParent(checkObj.transform, false);
+        tutorialTickShort = tick1.GetComponent<RectTransform>();
+        tutorialTickShort.anchorMin = new Vector2(0.5f, 0.5f);
+        tutorialTickShort.anchorMax = new Vector2(0.5f, 0.5f);
+        tutorialTickShort.pivot = new Vector2(0f, 0.5f);
+        tutorialTickShort.anchoredPosition = new Vector2(-6f, -1f);
+        tutorialTickShort.sizeDelta = new Vector2(7f, 2.6f);
+        tutorialTickShort.localRotation = Quaternion.Euler(0f, 0f, -45f);
+        tutorialTickShort.localScale = new Vector3(0f, 1f, 1f);
+        tick1.GetComponent<Image>().color = Color.white;
+
+        GameObject tick2 = new GameObject("TickLong", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        tick2.transform.SetParent(checkObj.transform, false);
+        tutorialTickLong = tick2.GetComponent<RectTransform>();
+        tutorialTickLong.anchorMin = new Vector2(0.5f, 0.5f);
+        tutorialTickLong.anchorMax = new Vector2(0.5f, 0.5f);
+        tutorialTickLong.pivot = new Vector2(0f, 0.5f);
+        tutorialTickLong.anchoredPosition = new Vector2(-2f, -4.5f);
+        tutorialTickLong.sizeDelta = new Vector2(12f, 2.6f);
+        tutorialTickLong.localRotation = Quaternion.Euler(0f, 0f, 45f);
+        tutorialTickLong.localScale = new Vector3(0f, 1f, 1f);
+        tick2.GetComponent<Image>().color = Color.white;
+
+        checkObj.SetActive(false);
+
+        boxObj.SetActive(false);
+    }
+
+    private void SlideInTutorialPrompt()
+    {
+        EnsureTutorialPromptBox();
+        if (tutorialPromptRect == null || tutorialPromptCg == null) return;
+
+        tutorialPromptRect.gameObject.SetActive(true);
+        if (tutorialAnimCoroutine != null) StopCoroutine(tutorialAnimCoroutine);
+        tutorialAnimCoroutine = StartCoroutine(AnimateTutorialPromptRoutine(600f, -24f, 0f, 1f, 0.38f, false, null));
+    }
+
+    private void FadeOutTutorialPromptToRight(float delaySeconds = 0f, System.Action onClosed = null)
+    {
+        if (tutorialPromptRect == null || tutorialPromptCg == null || !tutorialPromptRect.gameObject.activeSelf)
+        {
+            onClosed?.Invoke();
+            return;
+        }
+
+        if (tutorialAnimCoroutine != null) StopCoroutine(tutorialAnimCoroutine);
+        tutorialAnimCoroutine = StartCoroutine(DelayedCloseTutorialRoutine(delaySeconds, onClosed));
+    }
+
+    private IEnumerator DelayedCloseTutorialRoutine(float delay, System.Action onClosed)
+    {
+        if (delay > 0f) yield return new WaitForSecondsRealtime(delay);
+        yield return AnimateTutorialPromptRoutine(tutorialPromptRect.anchoredPosition.x, 600f, tutorialPromptCg.alpha, 0f, 0.35f, true, onClosed);
+    }
+
+    private IEnumerator AnimateTutorialPromptRoutine(float fromX, float toX, float fromAlpha, float toAlpha, float duration, bool deactivateOnComplete, System.Action onComplete)
+    {
+        float y = -18f;
+        float elapsed = 0f;
+        while (elapsed < duration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / duration);
+            float smooth = Mathf.SmoothStep(0f, 1f, t);
+
+            if (tutorialPromptRect != null)
+            {
+                tutorialPromptRect.anchoredPosition = new Vector2(Mathf.Lerp(fromX, toX, smooth), y);
+            }
+            if (tutorialPromptCg != null)
+            {
+                tutorialPromptCg.alpha = Mathf.Lerp(fromAlpha, toAlpha, smooth);
+            }
+            yield return null;
+        }
+
+        if (tutorialPromptRect != null)
+        {
+            tutorialPromptRect.anchoredPosition = new Vector2(toX, y);
+            if (deactivateOnComplete) tutorialPromptRect.gameObject.SetActive(false);
+        }
+        if (tutorialPromptCg != null)
+        {
+            tutorialPromptCg.alpha = toAlpha;
+        }
+        tutorialAnimCoroutine = null;
+        onComplete?.Invoke();
+    }
+
+    private void ShowBagTutorial2()
+    {
+        if (hasCompletedBagTutorial) return;
+        EnsureTutorialPromptBox();
+
+        activeTutorialStep = 2;
+        if (tutorialTitleText != null) tutorialTitleText.text = "ITEM TUTORIAL 2: Bag";
+        if (tutorialBodyText != null) tutorialBodyText.text = "Press I or click the bag icon to open up your bag";
+        if (tutorialTrackerText != null)
+        {
+            tutorialTrackerText.text = "0/1";
+            tutorialTrackerText.color = Color.white;
+        }
+        if (tutorialCheckBadge != null)
+        {
+            tutorialCheckBadge.gameObject.SetActive(false);
+            tutorialCheckBadge.localScale = Vector3.zero;
+        }
+
+        SlideInTutorialPrompt();
+    }
+
+    private void EnsureBagUI()
+    {
+        TMP_FontAsset font = Resources.Load<TMP_FontAsset>("Fonts & Materials/LiberationSans SDF");
+        Sprite bagSprite = LoadResourceSprite("bag_icon");
+
+        // 1. Bag Icon Button beside SettingsIconButton
+        if (bagIconButton == null)
+        {
+            Transform existingBagBtn = transform.Find("BagIconButton");
+            if (existingBagBtn != null)
+            {
+                bagIconButton = existingBagBtn.GetComponent<Button>();
+                Transform bdg = existingBagBtn.Find("BagCountBadge/CountText");
+                if (bdg != null) bagBadgeText = bdg.GetComponent<TextMeshProUGUI>();
+            }
+        }
+
+        if (bagIconButton == null)
+        {
+            GameObject btnObj = new GameObject("BagIconButton", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+            btnObj.transform.SetParent(transform, false);
+            if (settingsIconButton != null)
+            {
+                btnObj.transform.SetSiblingIndex(settingsIconButton.transform.GetSiblingIndex() + 1);
+            }
+
+            RectTransform br = btnObj.GetComponent<RectTransform>();
+            br.anchorMin = new Vector2(0.03f, 0.92f);
+            br.anchorMax = new Vector2(0.03f, 0.92f);
+            br.pivot = new Vector2(0f, 0.5f);
+            br.anchoredPosition = new Vector2(94f, -2f);
+            br.sizeDelta = new Vector2(96f, 96f);
+
+            Image img = btnObj.GetComponent<Image>();
+            img.sprite = bagSprite;
+            img.preserveAspect = true;
+            img.color = Color.white;
+
+            bagIconButton = btnObj.GetComponent<Button>();
+            ColorBlock cb = bagIconButton.colors;
+            cb.normalColor = Color.white;
+            cb.highlightedColor = new Color(1.18f, 1.18f, 1.25f, 1f);
+            cb.pressedColor = new Color(0.82f, 0.85f, 0.92f, 1f);
+            bagIconButton.colors = cb;
+
+            // Count badge at bottom-right of bag icon
+            GameObject badgeObj = new GameObject("BagCountBadge", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Outline));
+            badgeObj.transform.SetParent(btnObj.transform, false);
+            RectTransform bdr = badgeObj.GetComponent<RectTransform>();
+            bdr.anchorMin = new Vector2(1f, 0f);
+            bdr.anchorMax = new Vector2(1f, 0f);
+            bdr.pivot = new Vector2(1f, 0f);
+            bdr.anchoredPosition = new Vector2(4f, -2f);
+            bdr.sizeDelta = new Vector2(24f, 24f);
+            badgeObj.GetComponent<Image>().color = new Color(0.05f, 0.14f, 0.24f, 0.95f);
+            Outline bOl = badgeObj.GetComponent<Outline>();
+            bOl.effectColor = new Color(0.35f, 0.85f, 1f, 0.9f);
+            bOl.effectDistance = new Vector2(1.2f, -1.2f);
+
+            GameObject cntObj = new GameObject("CountText", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+            cntObj.transform.SetParent(badgeObj.transform, false);
+            RectTransform cr = cntObj.GetComponent<RectTransform>();
+            cr.anchorMin = Vector2.zero;
+            cr.anchorMax = Vector2.one;
+            cr.offsetMin = Vector2.zero;
+            cr.offsetMax = Vector2.zero;
+
+            bagBadgeText = cntObj.GetComponent<TextMeshProUGUI>();
+            bagBadgeText.text = "0";
+            if (font != null) bagBadgeText.font = font;
+            bagBadgeText.fontSize = 14;
+            bagBadgeText.fontStyle = FontStyles.Bold;
+            bagBadgeText.alignment = TextAlignmentOptions.Center;
+            bagBadgeText.color = Color.white;
+            bagBadgeText.raycastTarget = false;
+        }
+
+        if (bagIconButton != null)
+        {
+            bagIconButton.onClick.RemoveAllListeners();
+            bagIconButton.onClick.AddListener(ToggleBag);
+        }
+
+        // 2. Bag Panel Modal
+        if (bagPanel == null)
+        {
+            Transform existingPanel = transform.Find("BagPanelModal");
+            if (existingPanel != null) bagPanel = existingPanel.gameObject;
+        }
+
+        if (bagPanel == null)
+        {
+            bagPanel = new GameObject("BagPanelModal", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(CanvasGroup));
+            bagPanel.transform.SetParent(transform, false);
+            if (settingsMenu != null)
+            {
+                bagPanel.transform.SetSiblingIndex(settingsMenu.transform.GetSiblingIndex());
+            }
+
+            bagPanelCg = bagPanel.GetComponent<CanvasGroup>();
+            bagPanelCg.alpha = 0f;
+
+            RectTransform full = bagPanel.GetComponent<RectTransform>();
+            full.anchorMin = Vector2.zero;
+            full.anchorMax = Vector2.one;
+            full.offsetMin = Vector2.zero;
+            full.offsetMax = Vector2.zero;
+            bagPanel.GetComponent<Image>().color = new Color(0.01f, 0.03f, 0.06f, 0.68f);
+
+            Sprite bagFrameSprite = LoadResourceSprite("bag_ui_frame");
+
+            GameObject win = new GameObject("Window", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            win.transform.SetParent(bagPanel.transform, false);
+            bagWindowRect = win.GetComponent<RectTransform>();
+            RectTransform wr = bagWindowRect;
+            wr.anchorMin = new Vector2(0.5f, 0.5f);
+            wr.anchorMax = new Vector2(0.5f, 0.5f);
+            wr.pivot = new Vector2(0.5f, 0.5f);
+            wr.sizeDelta = new Vector2(880f, 651f);
+            Image winImg = win.GetComponent<Image>();
+            if (bagFrameSprite != null)
+            {
+                winImg.sprite = bagFrameSprite;
+                winImg.type = Image.Type.Simple;
+                winImg.preserveAspect = true;
+                winImg.color = Color.white;
+            }
+            else
+            {
+                winImg.color = new Color(0.36f, 0.18f, 0.24f, 0.96f);
+            }
+
+            // Invisible hit target over baked-in red X close button
+            GameObject closeObj = new GameObject("CloseButton", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+            closeObj.transform.SetParent(win.transform, false);
+            RectTransform cr = closeObj.GetComponent<RectTransform>();
+            cr.anchorMin = new Vector2(0.875f, 0.815f);
+            cr.anchorMax = new Vector2(0.935f, 0.892f);
+            cr.offsetMin = Vector2.zero;
+            cr.offsetMax = Vector2.zero;
+            closeObj.GetComponent<Image>().color = new Color(1f, 1f, 1f, 0f);
+            closeObj.GetComponent<Button>().onClick.AddListener(CloseBag);
+
+            // 8 Slots Grid aligned over the 4x2 sakura boxes
+            GameObject grid = new GameObject("SlotsGrid", typeof(RectTransform), typeof(GridLayoutGroup));
+            grid.transform.SetParent(win.transform, false);
+            RectTransform gr = grid.GetComponent<RectTransform>();
+            gr.anchorMin = new Vector2(0.080f, 0.312f);
+            gr.anchorMax = new Vector2(0.925f, 0.795f);
+            gr.offsetMin = Vector2.zero;
+            gr.offsetMax = Vector2.zero;
+
+            GridLayoutGroup glg = grid.GetComponent<GridLayoutGroup>();
+            glg.cellSize = new Vector2(174f, 146f);
+            glg.spacing = new Vector2(14f, 18f);
+            glg.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+            glg.constraintCount = 4;
+            glg.childAlignment = TextAnchor.MiddleCenter;
+
+            Sprite selectedBorderSprite = LoadResourceSprite("bag_slot_selected");
+
+            for (int i = 0; i < 8; i++)
+            {
+                int slotIdx = i;
+                GameObject sObj = new GameObject($"Slot_{i}", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+                sObj.transform.SetParent(grid.transform, false);
+                sObj.GetComponent<Image>().color = new Color(1f, 1f, 1f, 0f);
+
+                // Ornate gold selection border (hidden until this item is selected)
+                GameObject selObj = new GameObject("SelectedBorder", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+                selObj.transform.SetParent(sObj.transform, false);
+                RectTransform sr = selObj.GetComponent<RectTransform>();
+                sr.anchorMin = new Vector2(-0.07f, -0.045f);
+                sr.anchorMax = new Vector2(1.015f, 1.055f);
+                sr.offsetMin = Vector2.zero;
+                sr.offsetMax = Vector2.zero;
+                Image selImg = selObj.GetComponent<Image>();
+                selImg.sprite = selectedBorderSprite;
+                selImg.preserveAspect = false;
+                selImg.color = Color.white;
+                selImg.raycastTarget = false;
+                selObj.SetActive(false);
+                bagSlotSelectedBorders[i] = selImg;
+
+                GameObject icObj = new GameObject("Icon", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+                icObj.transform.SetParent(sObj.transform, false);
+                RectTransform ir = icObj.GetComponent<RectTransform>();
+                ir.anchorMin = new Vector2(0.16f, 0.26f);
+                ir.anchorMax = new Vector2(0.84f, 0.88f);
+                ir.offsetMin = Vector2.zero;
+                ir.offsetMax = Vector2.zero;
+                Image icImg = icObj.GetComponent<Image>();
+                icImg.preserveAspect = true;
+                icImg.raycastTarget = false;
+                icObj.SetActive(false);
+                bagSlotIcons[i] = icImg;
+
+                GameObject nmObj = new GameObject("Name", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+                nmObj.transform.SetParent(sObj.transform, false);
+                RectTransform nr = nmObj.GetComponent<RectTransform>();
+                nr.anchorMin = new Vector2(0.05f, 0.05f);
+                nr.anchorMax = new Vector2(0.95f, 0.25f);
+                nr.offsetMin = Vector2.zero;
+                nr.offsetMax = Vector2.zero;
+                TextMeshProUGUI nTmp = nmObj.GetComponent<TextMeshProUGUI>();
+                nTmp.text = "";
+                if (font != null) nTmp.font = font;
+                nTmp.fontSize = 14;
+                nTmp.fontStyle = FontStyles.Bold;
+                nTmp.alignment = TextAlignmentOptions.Center;
+                nTmp.color = Color.white;
+                nTmp.raycastTarget = false;
+                Outline nmShadow = nmObj.AddComponent<Outline>();
+                nmShadow.effectColor = new Color(0.28f, 0.10f, 0.14f, 0.92f);
+                nmShadow.effectDistance = new Vector2(1f, -1f);
+                bagSlotNames[i] = nTmp;
+
+                sObj.GetComponent<Button>().onClick.AddListener(() => OnBagSlotClicked(slotIdx));
+            }
+
+            // Examine box aligned inside the bottom filigree rectangle
+            GameObject exBox = new GameObject("ExamineBar", typeof(RectTransform));
+            exBox.transform.SetParent(win.transform, false);
+            RectTransform ebr = exBox.GetComponent<RectTransform>();
+            ebr.anchorMin = new Vector2(0.085f, 0.132f);
+            ebr.anchorMax = new Vector2(0.915f, 0.272f);
+            ebr.offsetMin = Vector2.zero;
+            ebr.offsetMax = Vector2.zero;
+
+            GameObject exTitleObj = new GameObject("ExamineTitle", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+            exTitleObj.transform.SetParent(exBox.transform, false);
+            RectTransform etr = exTitleObj.GetComponent<RectTransform>();
+            etr.anchorMin = new Vector2(0.02f, 0.56f);
+            etr.anchorMax = new Vector2(0.98f, 0.92f);
+            etr.offsetMin = Vector2.zero;
+            etr.offsetMax = Vector2.zero;
+            bagExamineTitle = exTitleObj.GetComponent<TextMeshProUGUI>();
+            bagExamineTitle.text = "Bag";
+            if (font != null) bagExamineTitle.font = font;
+            bagExamineTitle.fontSize = 18;
+            bagExamineTitle.fontStyle = FontStyles.Bold;
+            bagExamineTitle.color = new Color(1f, 0.92f, 0.70f, 1f);
+            Outline etShadow = exTitleObj.AddComponent<Outline>();
+            etShadow.effectColor = new Color(0.28f, 0.10f, 0.14f, 0.92f);
+            etShadow.effectDistance = new Vector2(1f, -1f);
+
+            GameObject exDescObj = new GameObject("ExamineDesc", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+            exDescObj.transform.SetParent(exBox.transform, false);
+            RectTransform edr = exDescObj.GetComponent<RectTransform>();
+            edr.anchorMin = new Vector2(0.02f, 0.08f);
+            edr.anchorMax = new Vector2(0.98f, 0.56f);
+            edr.offsetMin = Vector2.zero;
+            edr.offsetMax = Vector2.zero;
+            bagExamineDesc = exDescObj.GetComponent<TextMeshProUGUI>();
+            bagExamineDesc.text = "Click an item to inspect it.";
+            if (font != null) bagExamineDesc.font = font;
+            bagExamineDesc.fontSize = 16;
+            bagExamineDesc.fontStyle = FontStyles.Bold;
+            bagExamineDesc.textWrappingMode = TextWrappingModes.Normal;
+            bagExamineDesc.color = Color.white;
+            Outline edShadow = exDescObj.AddComponent<Outline>();
+            edShadow.effectColor = new Color(0.28f, 0.10f, 0.14f, 0.92f);
+            edShadow.effectDistance = new Vector2(1f, -1f);
+
+            bagPanel.SetActive(false);
+        }
+    }
+
+    public void ToggleBag()
+    {
+        if (settingsMenu != null && settingsMenu.gameObject.activeInHierarchy)
+        {
+            CanvasGroup cg = settingsMenu.GetComponent<CanvasGroup>();
+            if (cg == null || cg.alpha > 0.05f) return;
+        }
+        if (saveArchiveMenu != null && saveArchiveMenu.IsOpen) return;
+
+        EnsureBagUI();
+        if (bagPanel == null) return;
+
+        if (clickClip != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(clickClip, SettingsMenu.GlobalSoundVolume);
+        }
+
+        bool opening = !bagPanel.activeSelf;
+        if (opening)
+        {
+            bagPanel.SetActive(true);
+            bagPanel.transform.SetAsLastSibling();
+            RefreshBagUI();
+
+            if (bagAnimCoroutine != null) StopCoroutine(bagAnimCoroutine);
+            bagAnimCoroutine = StartCoroutine(AnimateBagPopupRoutine(true));
+
+            if (activeTutorialStep == 2 && !hasCompletedBagTutorial)
+            {
+                hasCompletedBagTutorial = true;
+                activeTutorialStep = 0;
+                if (tutorialTrackerText != null)
+                {
+                    tutorialTrackerText.text = "1/1";
+                    tutorialTrackerText.color = new Color(0.75f, 1f, 0.85f, 1f);
+                }
+                if (tutorialBodyText != null)
+                {
+                    tutorialBodyText.text = "Bag opened.";
+                }
+                if (checkAnimCoroutine != null) StopCoroutine(checkAnimCoroutine);
+                checkAnimCoroutine = StartCoroutine(PlayCheckAnimationRoutine());
+                FadeOutTutorialPromptToRight(1.25f);
+            }
+        }
+        else
+        {
+            CloseBag();
+        }
+    }
+
+    public void CloseBag()
+    {
+        if (bagPanel == null || !bagPanel.activeSelf) return;
+        if (bagAnimCoroutine != null) StopCoroutine(bagAnimCoroutine);
+        bagAnimCoroutine = StartCoroutine(AnimateBagPopupRoutine(false));
+    }
+
+    private IEnumerator AnimateBagPopupRoutine(bool opening)
+    {
+        if (bagPanelCg == null) bagPanelCg = bagPanel.GetComponent<CanvasGroup>();
+        if (bagWindowRect == null)
+        {
+            Transform wt = bagPanel.transform.Find("Window");
+            if (wt != null) bagWindowRect = wt.GetComponent<RectTransform>();
+        }
+
+        if (opening)
+        {
+            if (bagPanelCg != null)
+            {
+                bagPanelCg.alpha = 0f;
+                bagPanelCg.interactable = true;
+                bagPanelCg.blocksRaycasts = true;
+            }
+            if (bagWindowRect != null) bagWindowRect.localScale = new Vector3(0.86f, 0.86f, 1f);
+
+            float elapsed = 0f;
+            float dur = 0.24f;
+            while (elapsed < dur)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                float t = Mathf.Clamp01(elapsed / dur);
+                float s = t < 0.7f
+                    ? Mathf.Lerp(0.86f, 1.03f, Mathf.SmoothStep(0f, 1f, t / 0.7f))
+                    : Mathf.Lerp(1.03f, 1.0f, Mathf.SmoothStep(0f, 1f, (t - 0.7f) / 0.3f));
+                if (bagWindowRect != null) bagWindowRect.localScale = new Vector3(s, s, 1f);
+                if (bagPanelCg != null) bagPanelCg.alpha = Mathf.SmoothStep(0f, 1f, t);
+                yield return null;
+            }
+            if (bagWindowRect != null) bagWindowRect.localScale = Vector3.one;
+            if (bagPanelCg != null) bagPanelCg.alpha = 1f;
+        }
+        else
+        {
+            if (bagPanelCg != null)
+            {
+                bagPanelCg.interactable = false;
+                bagPanelCg.blocksRaycasts = false;
+            }
+            float startAlpha = bagPanelCg != null ? bagPanelCg.alpha : 1f;
+            float elapsed = 0f;
+            float dur = 0.16f;
+            while (elapsed < dur)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                float t = Mathf.Clamp01(elapsed / dur);
+                float smooth = Mathf.SmoothStep(0f, 1f, t);
+                if (bagWindowRect != null)
+                {
+                    float s = Mathf.Lerp(1f, 0.90f, smooth);
+                    bagWindowRect.localScale = new Vector3(s, s, 1f);
+                }
+                if (bagPanelCg != null) bagPanelCg.alpha = Mathf.Lerp(startAlpha, 0f, smooth);
+                yield return null;
+            }
+            if (bagPanelCg != null) bagPanelCg.alpha = 0f;
+            bagPanel.SetActive(false);
+        }
+
+        bagAnimCoroutine = null;
+    }
+
+    private void RefreshBagUI()
+    {
+        if (bagBadgeText != null) bagBadgeText.text = bagItems.Count.ToString();
+        selectedBagSlot = -1;
+
+        for (int i = 0; i < 8; i++)
+        {
+            if (bagSlotSelectedBorders[i] != null)
+            {
+                bagSlotSelectedBorders[i].gameObject.SetActive(false);
+            }
+
+            if (i < bagItems.Count)
+            {
+                string itemName = bagItems[i];
+                if (bagSlotIcons[i] != null)
+                {
+                    bagSlotIcons[i].sprite = LoadResourceSprite("blue_flower_item");
+                    bagSlotIcons[i].gameObject.SetActive(true);
+                }
+                if (bagSlotNames[i] != null)
+                {
+                    bagSlotNames[i].text = itemName;
+                    bagSlotNames[i].color = Color.white;
+                }
+            }
+            else
+            {
+                if (bagSlotIcons[i] != null) bagSlotIcons[i].gameObject.SetActive(false);
+                if (bagSlotNames[i] != null)
+                {
+                    bagSlotNames[i].text = "";
+                }
+            }
+        }
+
+        if (bagExamineTitle != null) bagExamineTitle.text = "Bag";
+        if (bagExamineDesc != null) bagExamineDesc.text = "Click an item to select and inspect it.";
+    }
+
+    private void OnBagSlotClicked(int slotIdx)
+    {
+        if (slotIdx < 0 || slotIdx >= bagItems.Count) return;
+
+        if (clickClip != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(clickClip, SettingsMenu.GlobalSoundVolume);
+        }
+
+        selectedBagSlot = slotIdx;
+        for (int i = 0; i < 8; i++)
+        {
+            if (bagSlotSelectedBorders[i] != null)
+            {
+                bagSlotSelectedBorders[i].gameObject.SetActive(i == selectedBagSlot);
+            }
+        }
+
+        if (slotSelectAnimCoroutine != null) StopCoroutine(slotSelectAnimCoroutine);
+        slotSelectAnimCoroutine = StartCoroutine(AnimateSlotSelectionRoutine(slotIdx));
+
+        string itemName = bagItems[slotIdx];
+        if (bagExamineTitle != null) bagExamineTitle.text = itemName;
+        if (bagExamineDesc != null)
+        {
+            bagExamineDesc.text = itemName == "Dried Blue Flower"
+                ? "the petals are paper-thin and the stem is tied with blue thread"
+                : "Item collected.";
+        }
+    }
+
+    private IEnumerator AnimateSlotSelectionRoutine(int slotIdx)
+    {
+        Image borderImg = bagSlotSelectedBorders[slotIdx];
+        RectTransform borderRt = borderImg != null ? borderImg.GetComponent<RectTransform>() : null;
+        RectTransform iconRt = bagSlotIcons[slotIdx] != null ? bagSlotIcons[slotIdx].GetComponent<RectTransform>() : null;
+
+        float elapsed = 0f;
+        float dur = 0.20f;
+        while (elapsed < dur)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / dur);
+            float smooth = Mathf.SmoothStep(0f, 1f, t);
+
+            if (borderImg != null)
+            {
+                borderImg.color = new Color(1f, 1f, 1f, smooth);
+            }
+            if (borderRt != null)
+            {
+                float bs = Mathf.Lerp(1.12f, 1.0f, smooth);
+                borderRt.localScale = new Vector3(bs, bs, 1f);
+            }
+            if (iconRt != null)
+            {
+                float isc = t < 0.5f
+                    ? Mathf.Lerp(1f, 1.14f, Mathf.SmoothStep(0f, 1f, t / 0.5f))
+                    : Mathf.Lerp(1.14f, 1.0f, Mathf.SmoothStep(0f, 1f, (t - 0.5f) / 0.5f));
+                iconRt.localScale = new Vector3(isc, isc, 1f);
+            }
+            yield return null;
+        }
+
+        if (borderImg != null) borderImg.color = Color.white;
+        if (borderRt != null) borderRt.localScale = Vector3.one;
+        if (iconRt != null) iconRt.localScale = Vector3.one;
+        slotSelectAnimCoroutine = null;
+    }
+
+    public void OnBlueFlowerClicked()
+    {
+        if (!isInspectingMemorial || !isInspectingMemorialPoster || hasCollectedBlueFlower || isPendingFlowerChoice) return;
+        ShowFlowerTakeOrDismissModal();
+    }
+
+    private void ShowFlowerTakeOrDismissModal()
+    {
+        if (hasCollectedBlueFlower || isPendingFlowerChoice) return;
+
+        if (clickClip != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(clickClip, SettingsMenu.GlobalSoundVolume);
+        }
+
+        isPendingFlowerChoice = true;
+        isInspectingMemorialPoster = false;
+
+        if (blueFlowerInspectButton != null)
+        {
+            blueFlowerInspectButton.gameObject.SetActive(false);
+        }
+
+        // Swap the poster modal to the flower modal
+        Sprite flowerSprite = LoadResourceSprite("blue_flower_item");
+        if (isInspectingMemorial && memorialInspectCanvasGroup != null)
+        {
+            Transform centerImgTf = memorialInspectCanvasGroup.transform.Find("MemorialInspectImage");
+            if (centerImgTf != null)
+            {
+                Image centerImg = centerImgTf.GetComponent<Image>();
+                if (centerImg != null && flowerSprite != null)
+                {
+                    if (swapImageCoroutine != null) StopCoroutine(swapImageCoroutine);
+                    swapImageCoroutine = StartCoroutine(SwapInspectImageRoutine(centerImg, flowerSprite));
+                }
+            }
+            currentInspectionLine = BLUE_FLOWER_PICKUP_DIALOGUE;
+            ShowInspectionDialogue(BLUE_FLOWER_PICKUP_DIALOGUE);
+        }
+        else
+        {
+            InspectItem(flowerSprite, BLUE_FLOWER_PICKUP_DIALOGUE, isMemorialPoster: false);
+        }
+
+        EnsureFlowerChoiceBar();
+        if (flowerChoiceBar != null)
+        {
+            flowerChoiceBar.SetActive(true);
+            flowerChoiceBar.transform.SetAsLastSibling();
+        }
+    }
+
+    public void OnTakeFlowerClicked()
+    {
+        if (!isPendingFlowerChoice || hasCollectedBlueFlower) return;
+
+        if (clickClip != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(clickClip, SettingsMenu.GlobalSoundVolume);
+        }
+
+        isPendingFlowerChoice = false;
+        hasCollectedBlueFlower = true;
+
+        if (flowerChoiceBar != null)
+        {
+            flowerChoiceBar.SetActive(false);
+        }
+
+        if (!bagItems.Contains("Dried Blue Flower"))
+        {
+            bagItems.Add("Dried Blue Flower");
+        }
+        if (bagBadgeText != null)
+        {
+            bagBadgeText.text = bagItems.Count.ToString();
+        }
+
+        if (!hasShownFlowerTutorial)
+        {
+            hasShownFlowerTutorial = true;
+            activeTutorialStep = 1;
+            SlideInTutorialPrompt();
+        }
+
+        if (tutorialTrackerText != null)
+        {
+            tutorialTrackerText.text = "1/1";
+            tutorialTrackerText.color = new Color(0.75f, 1f, 0.85f, 1f);
+        }
+        if (tutorialBodyText != null)
+        {
+            tutorialBodyText.text = "Blue flower collected.";
+        }
+
+        if (checkAnimCoroutine != null) StopCoroutine(checkAnimCoroutine);
+        checkAnimCoroutine = StartCoroutine(PlayCheckAnimationRoutine());
+
+        FadeOutTutorialPromptToRight(1.35f, ShowBagTutorial2);
+        ForceCloseInspectModal();
+    }
+
+    public void OnDismissFlowerClicked()
+    {
+        if (!isPendingFlowerChoice) return;
+
+        if (clickClip != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(clickClip, SettingsMenu.GlobalSoundVolume);
+        }
+
+        isPendingFlowerChoice = false;
+        if (flowerChoiceBar != null)
+        {
+            flowerChoiceBar.SetActive(false);
+        }
+
+        ForceCloseInspectModal();
+    }
+
+    private void ForceCloseInspectModal()
+    {
+        isInspectingMemorial = false;
+        isInspectingMemorialPoster = false;
+        isFreeView = true;
+
+        if (typingCoroutine != null)
+        {
+            StopCoroutine(typingCoroutine);
+            typingCoroutine = null;
+        }
+        isTyping = false;
+
+        if (blueFlowerInspectButton != null)
+        {
+            blueFlowerInspectButton.gameObject.SetActive(false);
+        }
+        if (flowerChoiceBar != null)
+        {
+            flowerChoiceBar.SetActive(false);
+        }
+
+        if (nextButton != null)
+        {
+            nextButton.gameObject.SetActive(false);
+        }
+
+        if (memorialInspectCanvasGroup != null)
+        {
+            memorialInspectCanvasGroup.interactable = false;
+            memorialInspectCanvasGroup.blocksRaycasts = false;
+
+            if (inspectFadeCoroutine != null) StopCoroutine(inspectFadeCoroutine);
+            inspectFadeCoroutine = StartCoroutine(FadeInspectModalRoutine(memorialInspectCanvasGroup.alpha, 0f, 0.18f, true));
+        }
+
+        if (dialoguePanel != null && dialoguePanel.activeSelf)
+        {
+            if (dialogueFadeCoroutine != null) StopCoroutine(dialogueFadeCoroutine);
+            dialogueFadeCoroutine = StartCoroutine(FadeOutDialoguePanelRoutine(0.20f));
+        }
+    }
+
+    private IEnumerator SwapInspectImageRoutine(Image targetImg, Sprite nextSprite)
+    {
+        RectTransform rt = targetImg.GetComponent<RectTransform>();
+        float elapsed = 0f;
+        float halfDur = 0.12f;
+        while (elapsed < halfDur)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / halfDur);
+            if (rt != null) rt.localScale = Vector3.Lerp(Vector3.one, new Vector3(0.82f, 0.82f, 1f), t);
+            targetImg.color = new Color(1f, 1f, 1f, 1f - t * 0.65f);
+            yield return null;
+        }
+
+        targetImg.sprite = nextSprite;
+        targetImg.preserveAspect = true;
+
+        elapsed = 0f;
+        float popDur = 0.22f;
+        while (elapsed < popDur)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / popDur);
+            float scale = t < 0.65f
+                ? Mathf.Lerp(0.82f, 1.07f, Mathf.SmoothStep(0f, 1f, t / 0.65f))
+                : Mathf.Lerp(1.07f, 1.0f, Mathf.SmoothStep(0f, 1f, (t - 0.65f) / 0.35f));
+            if (rt != null) rt.localScale = new Vector3(scale, scale, 1f);
+            targetImg.color = new Color(1f, 1f, 1f, Mathf.Lerp(0.35f, 1f, t));
+            yield return null;
+        }
+
+        if (rt != null) rt.localScale = Vector3.one;
+        targetImg.color = Color.white;
+        swapImageCoroutine = null;
+    }
+
+    private IEnumerator PlayCheckAnimationRoutine()
+    {
+        if (tutorialCheckBadge == null) yield break;
+
+        tutorialCheckBadge.gameObject.SetActive(true);
+        tutorialCheckBadge.localScale = Vector3.zero;
+        if (tutorialTickShort != null) tutorialTickShort.localScale = new Vector3(0f, 1f, 1f);
+        if (tutorialTickLong != null) tutorialTickLong.localScale = new Vector3(0f, 1f, 1f);
+
+        float elapsed = 0f;
+        float badgeDur = 0.28f;
+        while (elapsed < badgeDur)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / badgeDur);
+            float s = t < 0.65f
+                ? Mathf.Lerp(0f, 1.32f, Mathf.SmoothStep(0f, 1f, t / 0.65f))
+                : Mathf.Lerp(1.32f, 1f, Mathf.SmoothStep(0f, 1f, (t - 0.65f) / 0.35f));
+            tutorialCheckBadge.localScale = new Vector3(s, s, 1f);
+            yield return null;
+        }
+        tutorialCheckBadge.localScale = Vector3.one;
+
+        // Draw tick short stroke then long stroke
+        elapsed = 0f;
+        float tickDur = 0.14f;
+        while (elapsed < tickDur)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / tickDur);
+            if (tutorialTickShort != null) tutorialTickShort.localScale = new Vector3(t, 1f, 1f);
+            yield return null;
+        }
+        if (tutorialTickShort != null) tutorialTickShort.localScale = Vector3.one;
+
+        elapsed = 0f;
+        while (elapsed < tickDur)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / tickDur);
+            if (tutorialTickLong != null) tutorialTickLong.localScale = new Vector3(t, 1f, 1f);
+            yield return null;
+        }
+        if (tutorialTickLong != null) tutorialTickLong.localScale = Vector3.one;
+        checkAnimCoroutine = null;
     }
 
     public void OnMemorialPosterClicked()
@@ -667,7 +1895,7 @@ public class SchoolPrologueController : MonoBehaviour
             return;
         }
         Sprite memorialSprite = LoadResourceSprite("memorial_poster");
-        InspectItem(memorialSprite, MEMORIAL_INSPECT_DIALOGUE);
+        InspectItem(memorialSprite, MEMORIAL_INSPECT_DIALOGUE, isMemorialPoster: true);
     }
 
     public void OnNoticeBoardClicked()
@@ -681,7 +1909,7 @@ public class SchoolPrologueController : MonoBehaviour
             return;
         }
         Sprite noticeBoardSprite = LoadResourceSprite("notice_board");
-        InspectItem(noticeBoardSprite, NOTICE_BOARD_INSPECT_DIALOGUE);
+        InspectItem(noticeBoardSprite, NOTICE_BOARD_INSPECT_DIALOGUE, isMemorialPoster: false);
     }
 
     public void OnTarpLanternsClicked()
@@ -695,10 +1923,10 @@ public class SchoolPrologueController : MonoBehaviour
             return;
         }
         Sprite tarpLanternsSprite = LoadResourceSprite("tarp_lanterns");
-        InspectItem(tarpLanternsSprite, TARP_LANTERNS_INSPECT_DIALOGUE);
+        InspectItem(tarpLanternsSprite, TARP_LANTERNS_INSPECT_DIALOGUE, isMemorialPoster: false);
     }
 
-    private void InspectItem(Sprite itemSprite, string dialogueLine)
+    private void InspectItem(Sprite itemSprite, string dialogueLine, bool isMemorialPoster = false)
     {
         if (IsPopupOpen() || !isFreeView) return;
 
@@ -710,7 +1938,26 @@ public class SchoolPrologueController : MonoBehaviour
         EnsureMemorialPosterUI();
         if (memorialInspectCanvasGroup == null) return;
 
+        isInspectingMemorialPoster = isMemorialPoster;
+        isPendingFlowerChoice = false;
         currentInspectionLine = dialogueLine;
+
+        if (flowerChoiceBar != null)
+        {
+            flowerChoiceBar.SetActive(false);
+        }
+
+        if (blueFlowerInspectButton != null)
+        {
+            blueFlowerInspectButton.gameObject.SetActive(isMemorialPoster && !hasCollectedBlueFlower);
+        }
+
+        if (isMemorialPoster && !hasCollectedBlueFlower && !hasShownFlowerTutorial)
+        {
+            hasShownFlowerTutorial = true;
+            activeTutorialStep = 1;
+            SlideInTutorialPrompt();
+        }
 
         Transform centerImgTf = memorialInspectCanvasGroup.transform.Find("MemorialInspectImage");
         if (centerImgTf != null)
@@ -799,13 +2046,35 @@ public class SchoolPrologueController : MonoBehaviour
             return;
         }
 
+        // While Take / Dismiss choice is active on the flower modal, require clicking Take or Dismiss
+        if (isPendingFlowerChoice)
+        {
+            return;
+        }
+
         if (clickClip != null && audioSource != null)
         {
             audioSource.PlayOneShot(clickClip, SettingsMenu.GlobalSoundVolume);
         }
 
         isInspectingMemorial = false;
+        isInspectingMemorialPoster = false;
+        isPendingFlowerChoice = false;
         isFreeView = true;
+
+        if (blueFlowerInspectButton != null)
+        {
+            blueFlowerInspectButton.gameObject.SetActive(false);
+        }
+        if (flowerChoiceBar != null)
+        {
+            flowerChoiceBar.SetActive(false);
+        }
+
+        if (hasCollectedBlueFlower && activeTutorialStep == 1)
+        {
+            FadeOutTutorialPromptToRight(0f, ShowBagTutorial2);
+        }
 
         if (nextButton != null)
         {
@@ -910,6 +2179,11 @@ public class SchoolPrologueController : MonoBehaviour
             return true;
         }
 
+        if (bagPanel != null && bagPanel.activeSelf)
+        {
+            return true;
+        }
+
         if (saveArchiveMenu != null && saveArchiveMenu.IsOpen)
         {
             return true;
@@ -929,6 +2203,38 @@ public class SchoolPrologueController : MonoBehaviour
 
     private void Update()
     {
+        if (blueFlowerGoldGlow != null && blueFlowerInspectButton != null && blueFlowerInspectButton.gameObject.activeInHierarchy)
+        {
+            float pulse = 0.55f + 0.45f * Mathf.Sin(Time.unscaledTime * 3.8f);
+            blueFlowerGoldGlow.color = new Color(1f, 0.85f, 0.30f, pulse);
+        }
+
+#if ENABLE_INPUT_SYSTEM
+        if (UnityEngine.InputSystem.Keyboard.current != null)
+        {
+            if (UnityEngine.InputSystem.Keyboard.current.iKey.wasPressedThisFrame && !isInspectingMemorial)
+            {
+                ToggleBag();
+                return;
+            }
+            if (bagPanel != null && bagPanel.activeSelf && UnityEngine.InputSystem.Keyboard.current.escapeKey.wasPressedThisFrame)
+            {
+                CloseBag();
+                return;
+            }
+        }
+#elif ENABLE_LEGACY_INPUT_MANAGER
+        if (Input.GetKeyDown(KeyCode.I) && !isInspectingMemorial)
+        {
+            ToggleBag();
+            return;
+        }
+        if (bagPanel != null && bagPanel.activeSelf && Input.GetKeyDown(KeyCode.Escape))
+        {
+            CloseBag();
+            return;
+        }
+#endif
 
         if (isInspectingMemorial)
         {

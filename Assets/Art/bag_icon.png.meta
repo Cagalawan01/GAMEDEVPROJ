@@ -1,0 +1,3811 @@
+fileFormatVersion: 2
+guid: 4d1716622d9b85b43b92e73453b26295
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1343987617727563080
+    second: bag_icon_0
+  - first:
+      213: -7883892332190286324
+    second: bag_icon_1
+  - first:
+      213: -8040214481636099541
+    second: bag_icon_2
+  - first:
+      213: 8556497797088018132
+    second: bag_icon_3
+  - first:
+      213: 5359328623905387985
+    second: bag_icon_4
+  - first:
+      213: -621034941325428287
+    second: bag_icon_5
+  - first:
+      213: -5247789967189301922
+    second: bag_icon_6
+  - first:
+      213: -1863169209879582684
+    second: bag_icon_7
+  - first:
+      213: -4669174178590894349
+    second: bag_icon_8
+  - first:
+      213: -1251478263912064002
+    second: bag_icon_9
+  - first:
+      213: 204293021802199131
+    second: bag_icon_10
+  - first:
+      213: 4030519036622786648
+    second: bag_icon_11
+  - first:
+      213: 6088502171969147821
+    second: bag_icon_12
+  - first:
+      213: -7262110385876563497
+    second: bag_icon_13
+  - first:
+      213: 6515596632565071760
+    second: bag_icon_14
+  - first:
+      213: -2497824122432185585
+    second: bag_icon_15
+  - first:
+      213: -5629811354815979134
+    second: bag_icon_16
+  - first:
+      213: -3035771911689379611
+    second: bag_icon_17
+  - first:
+      213: 6567398607403694919
+    second: bag_icon_18
+  - first:
+      213: 8961975561542841092
+    second: bag_icon_19
+  - first:
+      213: 1059525727994628292
+    second: bag_icon_20
+  - first:
+      213: -6902648897777475580
+    second: bag_icon_21
+  - first:
+      213: -6155126286878250323
+    second: bag_icon_22
+  - first:
+      213: -4962547824038761351
+    second: bag_icon_23
+  - first:
+      213: -2281235049959193439
+    second: bag_icon_24
+  - first:
+      213: 7412498277347167430
+    second: bag_icon_25
+  - first:
+      213: 8355252265569768400
+    second: bag_icon_26
+  - first:
+      213: 7957905523370716993
+    second: bag_icon_27
+  - first:
+      213: 1903548984283680969
+    second: bag_icon_28
+  - first:
+      213: -3334018252152597843
+    second: bag_icon_29
+  - first:
+      213: 2628563674081757633
+    second: bag_icon_30
+  - first:
+      213: -8351935991224816813
+    second: bag_icon_31
+  - first:
+      213: 8500625507371403397
+    second: bag_icon_32
+  - first:
+      213: 4001872832045395438
+    second: bag_icon_33
+  - first:
+      213: -1064233984509587562
+    second: bag_icon_34
+  - first:
+      213: -7855670929142608381
+    second: bag_icon_35
+  - first:
+      213: 3528679840095445937
+    second: bag_icon_36
+  - first:
+      213: -3798259606883935867
+    second: bag_icon_37
+  - first:
+      213: 3973195965928178296
+    second: bag_icon_38
+  - first:
+      213: -3533797962889609584
+    second: bag_icon_39
+  - first:
+      213: 2342020264402223183
+    second: bag_icon_40
+  - first:
+      213: -3629867141080318858
+    second: bag_icon_41
+  - first:
+      213: -4216802483647441897
+    second: bag_icon_42
+  - first:
+      213: -697848059933714253
+    second: bag_icon_43
+  - first:
+      213: 402406333069998623
+    second: bag_icon_44
+  - first:
+      213: 5260949127704317783
+    second: bag_icon_45
+  - first:
+      213: -1820445909337625303
+    second: bag_icon_46
+  - first:
+      213: -7025998446271461721
+    second: bag_icon_47
+  - first:
+      213: -2332552247279498904
+    second: bag_icon_48
+  - first:
+      213: 2791933440337402778
+    second: bag_icon_49
+  - first:
+      213: 5681141524460203285
+    second: bag_icon_50
+  - first:
+      213: 7238833961047219433
+    second: bag_icon_51
+  - first:
+      213: 3368295438297066791
+    second: bag_icon_52
+  - first:
+      213: 7154680171200963993
+    second: bag_icon_53
+  - first:
+      213: -1939663774696287583
+    second: bag_icon_54
+  - first:
+      213: 6707086396285112844
+    second: bag_icon_55
+  - first:
+      213: -4263514557734197588
+    second: bag_icon_56
+  - first:
+      213: 8665672823783419590
+    second: bag_icon_57
+  - first:
+      213: -1597732689300035903
+    second: bag_icon_58
+  - first:
+      213: -5152525470075681646
+    second: bag_icon_59
+  - first:
+      213: -1496250026988284291
+    second: bag_icon_60
+  - first:
+      213: -3931996672216253197
+    second: bag_icon_61
+  - first:
+      213: 5791512737661496167
+    second: bag_icon_62
+  - first:
+      213: -4004923777275505552
+    second: bag_icon_63
+  - first:
+      213: -5887160812913069762
+    second: bag_icon_64
+  - first:
+      213: -6109251993543049621
+    second: bag_icon_65
+  - first:
+      213: -2251967811965479548
+    second: bag_icon_66
+  - first:
+      213: -534998325770166289
+    second: bag_icon_67
+  - first:
+      213: -2042303275523513921
+    second: bag_icon_68
+  - first:
+      213: 756764963481394338
+    second: bag_icon_69
+  - first:
+      213: 5469168884598643461
+    second: bag_icon_70
+  - first:
+      213: 1944357503716329339
+    second: bag_icon_71
+  - first:
+      213: -4347197557131588108
+    second: bag_icon_72
+  - first:
+      213: -7607641820481075150
+    second: bag_icon_73
+  - first:
+      213: -5892554729784305860
+    second: bag_icon_74
+  - first:
+      213: -1817420012760107311
+    second: bag_icon_75
+  - first:
+      213: 4508506137150304772
+    second: bag_icon_76
+  - first:
+      213: 3393521923838667850
+    second: bag_icon_77
+  - first:
+      213: 7272285104567723585
+    second: bag_icon_78
+  - first:
+      213: -4669431339240539948
+    second: bag_icon_79
+  - first:
+      213: -8119825919875197563
+    second: bag_icon_80
+  - first:
+      213: 5621009735408271537
+    second: bag_icon_81
+  - first:
+      213: -1462072153375663942
+    second: bag_icon_82
+  - first:
+      213: 4762780584913568633
+    second: bag_icon_83
+  - first:
+      213: -2226218355377153675
+    second: bag_icon_84
+  - first:
+      213: 7154678772546712444
+    second: bag_icon_85
+  - first:
+      213: 8263970250727731645
+    second: bag_icon_86
+  - first:
+      213: -2716169389352010754
+    second: bag_icon_87
+  - first:
+      213: 6518731781602999577
+    second: bag_icon_88
+  - first:
+      213: 6026401520249452742
+    second: bag_icon_89
+  - first:
+      213: -3943929498071379723
+    second: bag_icon_90
+  - first:
+      213: 4447526840956824988
+    second: bag_icon_91
+  - first:
+      213: 3791366841090926014
+    second: bag_icon_92
+  - first:
+      213: 8776007986448627654
+    second: bag_icon_93
+  - first:
+      213: -3170130290189622710
+    second: bag_icon_94
+  - first:
+      213: -3745385139624911264
+    second: bag_icon_95
+  - first:
+      213: -5878394046719108301
+    second: bag_icon_96
+  - first:
+      213: 2909847290284004391
+    second: bag_icon_97
+  - first:
+      213: 4917800175120945294
+    second: bag_icon_98
+  - first:
+      213: 4869445809868223604
+    second: bag_icon_99
+  - first:
+      213: -5923159792182935290
+    second: bag_icon_100
+  - first:
+      213: -7317187324547093408
+    second: bag_icon_101
+  - first:
+      213: -2406841112457072289
+    second: bag_icon_102
+  - first:
+      213: -3475553518883902887
+    second: bag_icon_103
+  - first:
+      213: -2717529993809102861
+    second: bag_icon_104
+  - first:
+      213: -8050181446639806570
+    second: bag_icon_105
+  - first:
+      213: -2072530759409317686
+    second: bag_icon_106
+  - first:
+      213: -2887137112259558436
+    second: bag_icon_107
+  - first:
+      213: -753535647591455265
+    second: bag_icon_108
+  - first:
+      213: 8801366923054924051
+    second: bag_icon_109
+  - first:
+      213: -680534591378769061
+    second: bag_icon_110
+  - first:
+      213: -9198590102075431500
+    second: bag_icon_111
+  - first:
+      213: -4867441892628829597
+    second: bag_icon_112
+  - first:
+      213: 6812110564501003049
+    second: bag_icon_113
+  - first:
+      213: 2586589159349419786
+    second: bag_icon_114
+  - first:
+      213: -6245434199002461075
+    second: bag_icon_115
+  - first:
+      213: -683669803413236271
+    second: bag_icon_116
+  - first:
+      213: 7491445363426503739
+    second: bag_icon_117
+  - first:
+      213: -7254985731917080788
+    second: bag_icon_118
+  - first:
+      213: 4491401476964013051
+    second: bag_icon_119
+  - first:
+      213: 2256029675900671495
+    second: bag_icon_120
+  - first:
+      213: -4731870905621999674
+    second: bag_icon_121
+  - first:
+      213: -352616512560859917
+    second: bag_icon_122
+  - first:
+      213: 4051771730186422997
+    second: bag_icon_123
+  - first:
+      213: -8122106292596723086
+    second: bag_icon_124
+  - first:
+      213: -7681922272156307276
+    second: bag_icon_125
+  - first:
+      213: -5510649976715897340
+    second: bag_icon_126
+  - first:
+      213: -231176013050393361
+    second: bag_icon_127
+  - first:
+      213: 6799075025609731510
+    second: bag_icon_128
+  - first:
+      213: 4910607357428116709
+    second: bag_icon_129
+  - first:
+      213: -4281605844132003928
+    second: bag_icon_130
+  - first:
+      213: 4430816602118935510
+    second: bag_icon_131
+  - first:
+      213: 6366631608445669008
+    second: bag_icon_132
+  - first:
+      213: -1867960326852074678
+    second: bag_icon_133
+  - first:
+      213: -8009142630812058679
+    second: bag_icon_134
+  - first:
+      213: 5726485438319623184
+    second: bag_icon_135
+  - first:
+      213: -5812146651085228442
+    second: bag_icon_136
+  - first:
+      213: 6774806441326009584
+    second: bag_icon_137
+  - first:
+      213: -4724256394859017582
+    second: bag_icon_138
+  - first:
+      213: 4019988345337799595
+    second: bag_icon_139
+  - first:
+      213: -7643550859845741006
+    second: bag_icon_140
+  - first:
+      213: 7366660107316500158
+    second: bag_icon_141
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bag_icon_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1024
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 845cc291e9dc6a210800000000000000
+      internalID: 1343987617727563080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 543
+        width: 131
+        height: 481
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0e3f5cc1b9c69290800000000000000
+      internalID: -7883892332190286324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_2
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 1010
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2af020278b6b6090800000000000000
+      internalID: -8040214481636099541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_3
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 1014
+        width: 21
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4def7d48969ceb670800000000000000
+      internalID: 8556497797088018132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_4
+      rect:
+        serializedVersion: 2
+        x: 475
+        y: 1008
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d5b67e0df8206a40800000000000000
+      internalID: 5359328623905387985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 971
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c93131e204a167f0800000000000000
+      internalID: -621034941325428287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 976
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e55a2dd24da1c27b0800000000000000
+      internalID: -5247789967189301922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 957
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 428aea0a971b426e0800000000000000
+      internalID: -1863169209879582684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_8
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 968
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f6d9aaa2d2c33fb0800000000000000
+      internalID: -4669174178590894349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_9
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 963
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efb166b462bd1aee0800000000000000
+      internalID: -1251478263912064002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 951
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b587c92cb6bc5d200800000000000000
+      internalID: 204293021802199131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_11
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 956
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 850d95e85b74fe730800000000000000
+      internalID: 4030519036622786648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 939
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da35a669774be7450800000000000000
+      internalID: 6088502171969147821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_13
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 931
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d90722941dc73b90800000000000000
+      internalID: -7262110385876563497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_14
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 927
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09fb5cfbd9c0c6a50800000000000000
+      internalID: 6515596632565071760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_15
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 922
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0b1707d132f55dd0800000000000000
+      internalID: -2497824122432185585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_16
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 910
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 281abbb9664eed1b0800000000000000
+      internalID: -5629811354815979134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_17
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 914
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e065a0d785ced5d0800000000000000
+      internalID: -3035771911689379611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_18
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 718
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74b31b4ec36142b50800000000000000
+      internalID: 6567398607403694919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_19
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 504
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4033e776a455f5c70800000000000000
+      internalID: 8961975561542841092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_20
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 510
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c8c187390134be00800000000000000
+      internalID: 1059525727994628292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_21
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 427
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4006bb6366dd430a0800000000000000
+      internalID: -6902648897777475580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_22
+      rect:
+        serializedVersion: 2
+        x: 859
+        y: 416
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daae3fad049949aa0800000000000000
+      internalID: -6155126286878250323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_23
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 199
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97c2847fb0d712bb0800000000000000
+      internalID: -4962547824038761351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_24
+      rect:
+        serializedVersion: 2
+        x: 771
+        y: 205
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a4030efecc6750e0800000000000000
+      internalID: -2281235049959193439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_25
+      rect:
+        serializedVersion: 2
+        x: 699
+        y: 173
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cc097ff8eb7ed660800000000000000
+      internalID: 7412498277347167430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_26
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 167
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d35012eaa1d3f370800000000000000
+      internalID: 8355252265569768400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_27
+      rect:
+        serializedVersion: 2
+        x: 859
+        y: 153
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14f61a429e8207e60800000000000000
+      internalID: 7957905523370716993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_28
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 161
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c0d8cc37b3ca6a10800000000000000
+      internalID: 1903548984283680969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_29
+      rect:
+        serializedVersion: 2
+        x: 874
+        y: 127
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da296c560103bb1d0800000000000000
+      internalID: -3334018252152597843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 84
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c9832f1cb88a7420800000000000000
+      internalID: 2628563674081757633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_31
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 73
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35bae386776f71c80800000000000000
+      internalID: -8351935991224816813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_32
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 88
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5884f775cd948f570800000000000000
+      internalID: 8500625507371403397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_33
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 82
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eed2a5e4322898730800000000000000
+      internalID: 4001872832045395438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_34
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 63
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69f486364d41b31f0800000000000000
+      internalID: -1064233984509587562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_35
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 64
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30e871c39ec0bf290800000000000000
+      internalID: -7855670929142608381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_36
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 73
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b3a8fa6e9368f030800000000000000
+      internalID: 3528679840095445937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_37
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 63
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 589d7f6f20fd94bc0800000000000000
+      internalID: -3798259606883935867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_38
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 63
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8720a2c1ea0a32730800000000000000
+      internalID: 3973195965928178296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_39
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 72
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09e37f1c97d65fec0800000000000000
+      internalID: -3533797962889609584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_40
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 61
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f40067c9507808020800000000000000
+      internalID: 2342020264402223183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_41
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 59
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67c7b0a211f10adc0800000000000000
+      internalID: -3629867141080318858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_42
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 58
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71495329b78ea75c0800000000000000
+      internalID: -4216802483647441897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_43
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 65
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b8947803eeb056f0800000000000000
+      internalID: -697848059933714253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_44
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 60
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1a310a8d62a59500800000000000000
+      internalID: 402406333069998623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_45
+      rect:
+        serializedVersion: 2
+        x: 533
+        y: 66
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75f8732ab55a20940800000000000000
+      internalID: 5260949127704317783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_46
+      rect:
+        serializedVersion: 2
+        x: 669
+        y: 59
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92d2e11371a7cb6e0800000000000000
+      internalID: -1820445909337625303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_47
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 56
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a60b8173a3ae7e90800000000000000
+      internalID: -7025998446271461721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_48
+      rect:
+        serializedVersion: 2
+        x: 699
+        y: 61
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 869cdd8e61c11afd0800000000000000
+      internalID: -2332552247279498904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_49
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 63
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9b58d3fba0feb620800000000000000
+      internalID: 2791933440337402778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_50
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 63
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51deb24dd1877de40800000000000000
+      internalID: 5681141524460203285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_51
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 209
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ecd0447221857460800000000000000
+      internalID: 7238833961047219433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_52
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 56
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72de34aead69ebe20800000000000000
+      internalID: 3368295438297066791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_53
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 55
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 995e6f565b78a4360800000000000000
+      internalID: 7154680171200963993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_54
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 55
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a2d88dd21ee415e0800000000000000
+      internalID: -1939663774696287583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_55
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 0
+        width: 143
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c02dd60ba8b541d50800000000000000
+      internalID: 6707086396285112844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_56
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 58
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca6eb8b4914f4d4c0800000000000000
+      internalID: -4263514557734197588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_57
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 46
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ceed514587a24870800000000000000
+      internalID: 8665672823783419590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_58
+      rect:
+        serializedVersion: 2
+        x: 677
+        y: 48
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c6ed309596b3d9e0800000000000000
+      internalID: -1597732689300035903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_59
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 48
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2948cfb526d8e78b0800000000000000
+      internalID: -5152525470075681646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_60
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 52
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d76d13627804c3be0800000000000000
+      internalID: -1496250026988284291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_61
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 48
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fc3886fbddbe69c0800000000000000
+      internalID: -3931996672216253197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_62
+      rect:
+        serializedVersion: 2
+        x: 827
+        y: 47
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76ba67076269f5050800000000000000
+      internalID: 5791512737661496167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_63
+      rect:
+        serializedVersion: 2
+        x: 834
+        y: 56
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0745af62b07ab68c0800000000000000
+      internalID: -4004923777275505552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_64
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 55
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3177b2ae6a9c4ea0800000000000000
+      internalID: -5887160812913069762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_65
+      rect:
+        serializedVersion: 2
+        x: 893
+        y: 48
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6ef4891ea3973ba0800000000000000
+      internalID: -6109251993543049621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_66
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 0
+        width: 121
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4851f2ad4376fb0e0800000000000000
+      internalID: -2251967811965479548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_67
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 46
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fef5a057bdd4398f0800000000000000
+      internalID: -534998325770166289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_68
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 48
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb1edc2ddf748a3e0800000000000000
+      internalID: -2042303275523513921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_69
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 42
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ac15ca89b1908a00800000000000000
+      internalID: 756764963481394338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_70
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 45
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50b1f17af1466eb40800000000000000
+      internalID: 5469168884598643461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_71
+      rect:
+        serializedVersion: 2
+        x: 805
+        y: 0
+        width: 149
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b77806519debbfa10800000000000000
+      internalID: 1944357503716329339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_72
+      rect:
+        serializedVersion: 2
+        x: 837
+        y: 45
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fdc9beaad6aba3c0800000000000000
+      internalID: -4347197557131588108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_73
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 49
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 238c1df321a3c6690800000000000000
+      internalID: -7607641820481075150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_74
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 42
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3798af71b0793ea0800000000000000
+      internalID: -5892554729784305860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_75
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 28
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d67fb3a02a37c6e0800000000000000
+      internalID: -1817420012760107311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_76
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 41
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4023384d17e619e30800000000000000
+      internalID: 4508506137150304772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_77
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 40
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4c67e7c536381f20800000000000000
+      internalID: 3393521923838667850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_78
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 36
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 146af1bb5c85ce460800000000000000
+      internalID: 7272285104567723585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_79
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 24
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d8bd79cfe8d23fb0800000000000000
+      internalID: -4669431339240539948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_80
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 32
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58554d7b855905f80800000000000000
+      internalID: -8119825919875197563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_81
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 25
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b0c50ea296d10e40800000000000000
+      internalID: 5621009735408271537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_82
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 31
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab89d067f1da5bbe0800000000000000
+      internalID: -1462072153375663942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_83
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 23
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97386ea25bbc81240800000000000000
+      internalID: 4762780584913568633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_84
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 31
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5795a476332ea11e0800000000000000
+      internalID: -2226218355377153675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_85
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 24
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c73bcafbf668a4360800000000000000
+      internalID: 7154678772546712444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_86
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 22
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db1b50d98258fa270800000000000000
+      internalID: 8263970250727731645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_87
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 27
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efb32edc45a3e4ad0800000000000000
+      internalID: -2716169389352010754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_88
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 23
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91dfe748400377a50800000000000000
+      internalID: 6518731781602999577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_89
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 31
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c8b750e04412a350800000000000000
+      internalID: 6026401520249452742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_90
+      rect:
+        serializedVersion: 2
+        x: 743
+        y: 21
+        width: 28
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f0554074095449c0800000000000000
+      internalID: -3943929498071379723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_91
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 29
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9d2f3c091ac8bd30800000000000000
+      internalID: 4447526840956824988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_92
+      rect:
+        serializedVersion: 2
+        x: 773
+        y: 33
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb56b60fd04ad9430800000000000000
+      internalID: 3791366841090926014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_93
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 22
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c7f24234c4aac970800000000000000
+      internalID: 8776007986448627654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_94
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 23
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a42aa811c4f6104d0800000000000000
+      internalID: -3170130290189622710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_95
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 17
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06e51a53f08b50cc0800000000000000
+      internalID: -3745385139624911264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_96
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 0
+        width: 27
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33b598372cfbb6ea0800000000000000
+      internalID: -5878394046719108301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_97
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 17
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 724d20881bad16820800000000000000
+      internalID: 2909847290284004391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_98
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 23
+        width: 14
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e80107224398f3440800000000000000
+      internalID: 4917800175120945294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_99
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 15
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 474b5362a2fb39340800000000000000
+      internalID: 4869445809868223604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_100
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 1
+        width: 30
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6014f0f1d85bccda0800000000000000
+      internalID: -5923159792182935290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_101
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 12
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06c216d75e0247a90800000000000000
+      internalID: -7317187324547093408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_102
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 15
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f51b03d92ce299ed0800000000000000
+      internalID: -2406841112457072289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_103
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 21
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95ae0152d7a54cfc0800000000000000
+      internalID: -3475553518883902887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_104
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 0
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f7f9846ed4694ad0800000000000000
+      internalID: -2717529993809102861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_105
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 18
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 697189f30a2084090800000000000000
+      internalID: -8050181446639806570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_106
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 15
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac8465b4144ec33e0800000000000000
+      internalID: -2072530759409317686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_107
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 15
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd30ce5d714dee7d0800000000000000
+      internalID: -2887137112259558436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_108
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 17
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd5a7b72257ea85f0800000000000000
+      internalID: -753535647591455265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_109
+      rect:
+        serializedVersion: 2
+        x: 755
+        y: 5
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 311cf8ab59cb42a70800000000000000
+      internalID: 8801366923054924051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_110
+      rect:
+        serializedVersion: 2
+        x: 781
+        y: 16
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5bb08f05614e86f0800000000000000
+      internalID: -680534591378769061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_111
+      rect:
+        serializedVersion: 2
+        x: 783
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b5ae53d90b085080800000000000000
+      internalID: -9198590102075431500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_112
+      rect:
+        serializedVersion: 2
+        x: 787
+        y: 12
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36ae001336f537cb0800000000000000
+      internalID: -4867441892628829597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_113
+      rect:
+        serializedVersion: 2
+        x: 797
+        y: 18
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92b94cf577a798e50800000000000000
+      internalID: 6812110564501003049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_114
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 18
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0ff5e6d22965e320800000000000000
+      internalID: 2586589159349419786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_115
+      rect:
+        serializedVersion: 2
+        x: 809
+        y: 17
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6cc16c8fa2c359a0800000000000000
+      internalID: -6245434199002461075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_116
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 0
+        width: 32
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d594ef9fed1386f0800000000000000
+      internalID: -683669803413236271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_117
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 0
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3ca84dddd5f6f760800000000000000
+      internalID: 7491445363426503739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_118
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 10
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c271e865aec115b90800000000000000
+      internalID: -7254985731917080788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_119
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 10
+        width: 15
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf3da1ac8d9a45e30800000000000000
+      internalID: 4491401476964013051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_120
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 0
+        width: 23
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7069cca89070f4f10800000000000000
+      internalID: 2256029675900671495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_121
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 10
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cf056b5b74055eb0800000000000000
+      internalID: -4731870905621999674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_122
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 0
+        width: 23
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f47fda66214b1bf0800000000000000
+      internalID: -352616512560859917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_123
+      rect:
+        serializedVersion: 2
+        x: 509
+        y: 9
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5da4bb0ebe8ca3830800000000000000
+      internalID: 4051771730186422997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_124
+      rect:
+        serializedVersion: 2
+        x: 753
+        y: 5
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 272bec11c5b784f80800000000000000
+      internalID: -8122106292596723086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_125
+      rect:
+        serializedVersion: 2
+        x: 767
+        y: 0
+        width: 33
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b036ffd464546590800000000000000
+      internalID: -7681922272156307276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_126
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 11
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4069558fa0d3683b0800000000000000
+      internalID: -5510649976715897340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_127
+      rect:
+        serializedVersion: 2
+        x: 777
+        y: 6
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fec4a8514a2baccf0800000000000000
+      internalID: -231176013050393361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_128
+      rect:
+        serializedVersion: 2
+        x: 781
+        y: 9
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bda2b676ba2b5e50800000000000000
+      internalID: 6799075025609731510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_129
+      rect:
+        serializedVersion: 2
+        x: 797
+        y: 11
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ec2ce2cf5bf52440800000000000000
+      internalID: 4910607357428116709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_130
+      rect:
+        serializedVersion: 2
+        x: 805
+        y: 5
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8af76407b2ea494c0800000000000000
+      internalID: -4281605844132003928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_131
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 0
+        width: 10
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d3d332693c6d7d30800000000000000
+      internalID: 4430816602118935510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_132
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 1
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09e8d2d47b1da5850800000000000000
+      internalID: 6366631608445669008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_133
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 1
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a43a577cafba316e0800000000000000
+      internalID: -1867960326852074678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_134
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 0
+        width: 9
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cb7207263fc9d090800000000000000
+      internalID: -8009142630812058679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_135
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 0
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01cfc7a7a20987f40800000000000000
+      internalID: 5726485438319623184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_136
+      rect:
+        serializedVersion: 2
+        x: 517
+        y: 0
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 666b6973a6b175fa0800000000000000
+      internalID: -5812146651085228442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_137
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 0
+        width: 21
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fcd34d5092f40e50800000000000000
+      internalID: 6774806441326009584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_138
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 0
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29a8f8cc6d1107eb0800000000000000
+      internalID: -4724256394859017582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_139
+      rect:
+        serializedVersion: 2
+        x: 803
+        y: 0
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba3e11de91ed9c730800000000000000
+      internalID: 4019988345337799595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_140
+      rect:
+        serializedVersion: 2
+        x: 953
+        y: 0
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23653408df6ace590800000000000000
+      internalID: -7643550859845741006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bag_icon_141
+      rect:
+        serializedVersion: 2
+        x: 963
+        y: 0
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb614ad5652ab3660800000000000000
+      internalID: 7366660107316500158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bag_icon_0: 1343987617727563080
+      bag_icon_1: -7883892332190286324
+      bag_icon_10: 204293021802199131
+      bag_icon_100: -5923159792182935290
+      bag_icon_101: -7317187324547093408
+      bag_icon_102: -2406841112457072289
+      bag_icon_103: -3475553518883902887
+      bag_icon_104: -2717529993809102861
+      bag_icon_105: -8050181446639806570
+      bag_icon_106: -2072530759409317686
+      bag_icon_107: -2887137112259558436
+      bag_icon_108: -753535647591455265
+      bag_icon_109: 8801366923054924051
+      bag_icon_11: 4030519036622786648
+      bag_icon_110: -680534591378769061
+      bag_icon_111: -9198590102075431500
+      bag_icon_112: -4867441892628829597
+      bag_icon_113: 6812110564501003049
+      bag_icon_114: 2586589159349419786
+      bag_icon_115: -6245434199002461075
+      bag_icon_116: -683669803413236271
+      bag_icon_117: 7491445363426503739
+      bag_icon_118: -7254985731917080788
+      bag_icon_119: 4491401476964013051
+      bag_icon_12: 6088502171969147821
+      bag_icon_120: 2256029675900671495
+      bag_icon_121: -4731870905621999674
+      bag_icon_122: -352616512560859917
+      bag_icon_123: 4051771730186422997
+      bag_icon_124: -8122106292596723086
+      bag_icon_125: -7681922272156307276
+      bag_icon_126: -5510649976715897340
+      bag_icon_127: -231176013050393361
+      bag_icon_128: 6799075025609731510
+      bag_icon_129: 4910607357428116709
+      bag_icon_13: -7262110385876563497
+      bag_icon_130: -4281605844132003928
+      bag_icon_131: 4430816602118935510
+      bag_icon_132: 6366631608445669008
+      bag_icon_133: -1867960326852074678
+      bag_icon_134: -8009142630812058679
+      bag_icon_135: 5726485438319623184
+      bag_icon_136: -5812146651085228442
+      bag_icon_137: 6774806441326009584
+      bag_icon_138: -4724256394859017582
+      bag_icon_139: 4019988345337799595
+      bag_icon_14: 6515596632565071760
+      bag_icon_140: -7643550859845741006
+      bag_icon_141: 7366660107316500158
+      bag_icon_15: -2497824122432185585
+      bag_icon_16: -5629811354815979134
+      bag_icon_17: -3035771911689379611
+      bag_icon_18: 6567398607403694919
+      bag_icon_19: 8961975561542841092
+      bag_icon_2: -8040214481636099541
+      bag_icon_20: 1059525727994628292
+      bag_icon_21: -6902648897777475580
+      bag_icon_22: -6155126286878250323
+      bag_icon_23: -4962547824038761351
+      bag_icon_24: -2281235049959193439
+      bag_icon_25: 7412498277347167430
+      bag_icon_26: 8355252265569768400
+      bag_icon_27: 7957905523370716993
+      bag_icon_28: 1903548984283680969
+      bag_icon_29: -3334018252152597843
+      bag_icon_3: 8556497797088018132
+      bag_icon_30: 2628563674081757633
+      bag_icon_31: -8351935991224816813
+      bag_icon_32: 8500625507371403397
+      bag_icon_33: 4001872832045395438
+      bag_icon_34: -1064233984509587562
+      bag_icon_35: -7855670929142608381
+      bag_icon_36: 3528679840095445937
+      bag_icon_37: -3798259606883935867
+      bag_icon_38: 3973195965928178296
+      bag_icon_39: -3533797962889609584
+      bag_icon_4: 5359328623905387985
+      bag_icon_40: 2342020264402223183
+      bag_icon_41: -3629867141080318858
+      bag_icon_42: -4216802483647441897
+      bag_icon_43: -697848059933714253
+      bag_icon_44: 402406333069998623
+      bag_icon_45: 5260949127704317783
+      bag_icon_46: -1820445909337625303
+      bag_icon_47: -7025998446271461721
+      bag_icon_48: -2332552247279498904
+      bag_icon_49: 2791933440337402778
+      bag_icon_5: -621034941325428287
+      bag_icon_50: 5681141524460203285
+      bag_icon_51: 7238833961047219433
+      bag_icon_52: 3368295438297066791
+      bag_icon_53: 7154680171200963993
+      bag_icon_54: -1939663774696287583
+      bag_icon_55: 6707086396285112844
+      bag_icon_56: -4263514557734197588
+      bag_icon_57: 8665672823783419590
+      bag_icon_58: -1597732689300035903
+      bag_icon_59: -5152525470075681646
+      bag_icon_6: -5247789967189301922
+      bag_icon_60: -1496250026988284291
+      bag_icon_61: -3931996672216253197
+      bag_icon_62: 5791512737661496167
+      bag_icon_63: -4004923777275505552
+      bag_icon_64: -5887160812913069762
+      bag_icon_65: -6109251993543049621
+      bag_icon_66: -2251967811965479548
+      bag_icon_67: -534998325770166289
+      bag_icon_68: -2042303275523513921
+      bag_icon_69: 756764963481394338
+      bag_icon_7: -1863169209879582684
+      bag_icon_70: 5469168884598643461
+      bag_icon_71: 1944357503716329339
+      bag_icon_72: -4347197557131588108
+      bag_icon_73: -7607641820481075150
+      bag_icon_74: -5892554729784305860
+      bag_icon_75: -1817420012760107311
+      bag_icon_76: 4508506137150304772
+      bag_icon_77: 3393521923838667850
+      bag_icon_78: 7272285104567723585
+      bag_icon_79: -4669431339240539948
+      bag_icon_8: -4669174178590894349
+      bag_icon_80: -8119825919875197563
+      bag_icon_81: 5621009735408271537
+      bag_icon_82: -1462072153375663942
+      bag_icon_83: 4762780584913568633
+      bag_icon_84: -2226218355377153675
+      bag_icon_85: 7154678772546712444
+      bag_icon_86: 8263970250727731645
+      bag_icon_87: -2716169389352010754
+      bag_icon_88: 6518731781602999577
+      bag_icon_89: 6026401520249452742
+      bag_icon_9: -1251478263912064002
+      bag_icon_90: -3943929498071379723
+      bag_icon_91: 4447526840956824988
+      bag_icon_92: 3791366841090926014
+      bag_icon_93: 8776007986448627654
+      bag_icon_94: -3170130290189622710
+      bag_icon_95: -3745385139624911264
+      bag_icon_96: -5878394046719108301
+      bag_icon_97: 2909847290284004391
+      bag_icon_98: 4917800175120945294
+      bag_icon_99: 4869445809868223604
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
