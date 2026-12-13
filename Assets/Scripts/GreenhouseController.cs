@@ -76,6 +76,7 @@ public class GreenhouseController : MonoBehaviour
     private Coroutine typingCoroutine;
     private Coroutine inspectFadeCoroutine;
     private SceneBagMenu bagMenu;
+    private NotebookMenu notebookMenu;
 
     // Greenhouse Objective Prompt (top-right sakura frame)
     private RectTransform objectivePromptRect;
@@ -190,6 +191,11 @@ public class GreenhouseController : MonoBehaviour
         bagMenu.RegisterTargetResolver(() => isInspecting ? (SceneBagMenu.BagTargetUseHandler)HandleBagItemUseOnTarget : null);
         bagMenu.RegisterScreenDropHandler(HandleBagItemDroppedOnScreen, HandleBagDragHover);
 
+        notebookMenu = GetComponent<NotebookMenu>();
+        if (notebookMenu == null) notebookMenu = gameObject.AddComponent<NotebookMenu>();
+        notebookMenu.Initialize(audioSource, clickClip, () =>
+            !isFading && !isTransitioning && !IsSettingsOpen() && (bagMenu == null || !bagMenu.IsOpen));
+
         if (dialoguePanel != null) dialoguePanel.SetActive(false);
         StartCoroutine(FadeInSceneRoutine());
     }
@@ -229,12 +235,15 @@ public class GreenhouseController : MonoBehaviour
     {
         if (isFading || isTransitioning || !isFreeView || isInspecting) return false;
         if (bagMenu != null && bagMenu.IsOpen) return false;
-        if (settingsMenu != null && settingsMenu.gameObject.activeInHierarchy)
-        {
-            CanvasGroup cg = settingsMenu.GetComponent<CanvasGroup>();
-            if (cg == null || cg.alpha > 0.05f) return false;
-        }
-        return true;
+        if (notebookMenu != null && notebookMenu.IsOpen) return false;
+        return !IsSettingsOpen();
+    }
+
+    private bool IsSettingsOpen()
+    {
+        if (settingsMenu == null || !settingsMenu.gameObject.activeInHierarchy) return false;
+        CanvasGroup cg = settingsMenu.GetComponent<CanvasGroup>();
+        return cg == null || cg.alpha > 0.05f;
     }
 
     public void PlayHoverSound()
@@ -247,8 +256,7 @@ public class GreenhouseController : MonoBehaviour
 
     private void Update()
     {
-        bool settingsOpen = settingsMenu != null && settingsMenu.gameObject.activeInHierarchy &&
-                            (settingsMenu.GetComponent<CanvasGroup>() == null || settingsMenu.GetComponent<CanvasGroup>().alpha > 0.05f);
+        bool settingsOpen = IsSettingsOpen();
 
         // Required glowing key icon on the smooth stone ledge while door is still bolted
         if (keyGoldGlow != null && keyHotspotButton != null && keyHotspotButton.gameObject.activeInHierarchy)
@@ -274,7 +282,8 @@ public class GreenhouseController : MonoBehaviour
 #elif ENABLE_LEGACY_INPUT_MANAGER
         tabHeld = Input.GetKey(KeyCode.Tab);
 #endif
-        bool canTabHighlight = !isFading && !isTransitioning && isFreeView && !isInspecting && !settingsOpen && (bagMenu == null || !bagMenu.IsOpen);
+        bool canTabHighlight = !isFading && !isTransitioning && isFreeView && !isInspecting && !settingsOpen &&
+                               (bagMenu == null || !bagMenu.IsOpen) && (notebookMenu == null || !notebookMenu.IsOpen);
         bool activeTab = tabHeld && canTabHighlight;
         if (activeTab != wasTabHeld)
         {
@@ -284,6 +293,7 @@ public class GreenhouseController : MonoBehaviour
 
         if (isFading || isTransitioning || (isFreeView && !isInspecting)) return;
         if (bagMenu != null && bagMenu.IsOpen) return;
+        if (notebookMenu != null && notebookMenu.IsOpen) return;
         if (settingsOpen) return;
 
         bool advance = false;
@@ -306,6 +316,9 @@ public class GreenhouseController : MonoBehaviour
     public void OnAdvanceClicked()
     {
         if (isFading || isTransitioning || (isFreeView && !isInspecting)) return;
+        if (bagMenu != null && bagMenu.IsOpen) return;
+        if (notebookMenu != null && notebookMenu.IsOpen) return;
+        if (IsSettingsOpen()) return;
 
         if (clickClip != null && audioSource != null)
         {
@@ -359,6 +372,7 @@ public class GreenhouseController : MonoBehaviour
     public void OnCaretakerSignClicked()
     {
         if (isFading || isTransitioning || !isFreeView || isInspecting) return;
+        if ((bagMenu != null && bagMenu.IsOpen) || (notebookMenu != null && notebookMenu.IsOpen) || IsSettingsOpen()) return;
         currentInspectTarget = InspectTarget.CaretakerSign;
         if (inspectActionBar != null) inspectActionBar.SetActive(false);
         Sprite sp = caretakerSignSprite != null ? caretakerSignSprite : (caretakerSignHotspotButton != null ? caretakerSignHotspotButton.GetComponent<Image>()?.sprite : null);
@@ -369,10 +383,12 @@ public class GreenhouseController : MonoBehaviour
     public void OnPadlockClicked()
     {
         if (isFading || isTransitioning || !isFreeView || isInspecting) return;
+        if ((bagMenu != null && bagMenu.IsOpen) || (notebookMenu != null && notebookMenu.IsOpen) || IsSettingsOpen()) return;
         currentInspectTarget = InspectTarget.Padlock;
         PadlockNoticed = true;
         PlayerPrefs.SetInt(PADLOCK_NOTICED_KEY, 1);
         PlayerPrefs.Save();
+        if (notebookMenu != null) notebookMenu.RefreshNotebookUI();
         if (inspectActionBar != null) inspectActionBar.SetActive(false);
         Sprite sp = GetCurrentPadlockSprite();
         ShowInspectLine(sp, "It hangs open on the latch, not broken. Someone had a key.");
@@ -381,6 +397,7 @@ public class GreenhouseController : MonoBehaviour
     public void OnDoorClicked()
     {
         if (isFading || isTransitioning || !isFreeView || isInspecting) return;
+        if ((bagMenu != null && bagMenu.IsOpen) || (notebookMenu != null && notebookMenu.IsOpen) || IsSettingsOpen()) return;
         if (DoorUnbolted)
         {
             StartCoroutine(TransitionToGreenhouseInteriorRoutine());
@@ -454,6 +471,7 @@ public class GreenhouseController : MonoBehaviour
     public void OnLedgeClicked()
     {
         if (isFading || isTransitioning || !isFreeView || isInspecting) return;
+        if ((bagMenu != null && bagMenu.IsOpen) || (notebookMenu != null && notebookMenu.IsOpen) || IsSettingsOpen()) return;
         currentInspectTarget = InspectTarget.Ledge;
         EnsureInspectActionBar();
         if (inspectActionBar != null) inspectActionBar.SetActive(!DoorUnbolted);
@@ -556,6 +574,7 @@ public class GreenhouseController : MonoBehaviour
 
         GameInventory.RemoveItem("Dried Blue Flower");
         if (bagMenu != null) bagMenu.RefreshBagUI();
+        if (notebookMenu != null) notebookMenu.RefreshNotebookUI();
 
         ApplyDoorVisualState();
 
@@ -1107,6 +1126,7 @@ public class GreenhouseController : MonoBehaviour
     public void OnBackToGroundsClicked()
     {
         if (isFading || isTransitioning || !isFreeView || isInspecting) return;
+        if ((bagMenu != null && bagMenu.IsOpen) || (notebookMenu != null && notebookMenu.IsOpen) || IsSettingsOpen()) return;
         StartCoroutine(TransitionBackToGroundsRoutine());
     }
 

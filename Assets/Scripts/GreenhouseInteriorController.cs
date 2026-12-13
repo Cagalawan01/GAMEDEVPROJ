@@ -114,6 +114,7 @@ public class GreenhouseInteriorController : MonoBehaviour
     private Coroutine adrianPopCoroutine;
     private Vector2 adrianBasePos;
     private SceneBagMenu bagMenu;
+    private NotebookMenu notebookMenu;
     private DialogueChoiceUI choiceUI;
 
     private void Start()
@@ -172,6 +173,13 @@ public class GreenhouseInteriorController : MonoBehaviour
         choiceUI = GetComponent<DialogueChoiceUI>();
         if (choiceUI == null) choiceUI = gameObject.AddComponent<DialogueChoiceUI>();
         choiceUI.Initialize(audioSource, clickClip, hoverClip);
+
+        notebookMenu = GetComponent<NotebookMenu>();
+        if (notebookMenu == null) notebookMenu = gameObject.AddComponent<NotebookMenu>();
+        notebookMenu.Initialize(audioSource, clickClip, () =>
+            !isFading && !isTransitioning && !IsSettingsOpen() &&
+            (bagMenu == null || !bagMenu.IsOpen) &&
+            (choiceUI == null || !choiceUI.IsOpen));
 
         EnsureInteriorBGM();
 
@@ -267,6 +275,7 @@ public class GreenhouseInteriorController : MonoBehaviour
         queue.Add(new DialogueStep("", "(Inside, rows of dead blue flowers line the benches, brittle and grey-blue in the last light. Adrian sits with his back to you.)", AdrianExpr.Hidden));
         queue.Add(new DialogueStep("ADRIAN", "You came.", AdrianExpr.Hidden));
         queueIndex = 0;
+        if (notebookMenu != null) notebookMenu.RefreshNotebookUI();
         if (nextButton != null) nextButton.gameObject.SetActive(true);
         ShowCurrentStep();
     }
@@ -306,6 +315,7 @@ public class GreenhouseInteriorController : MonoBehaviour
         queue.Add(new DialogueStep("ADRIAN", "Sit down. Watch the glass, though. Half of it's loose.", AdrianExpr.Hidden));
 
         queueIndex = 0;
+        if (notebookMenu != null) notebookMenu.RefreshNotebookUI();
         if (nextButton != null) nextButton.gameObject.SetActive(true);
         ShowCurrentStep();
     }
@@ -368,6 +378,7 @@ public class GreenhouseInteriorController : MonoBehaviour
         queue.Add(new DialogueStep("ADRIAN", "It was October 14th. The winter festival. Cold enough to see your breath, and Elara was already smiling like nothing in the world could touch her.", AdrianExpr.Gentle));
         queue.Add(new DialogueStep("ADRIAN", "Fine. I'll tell it. But you stop me if something doesn't add up.", AdrianExpr.Neutral));
         queueIndex = 0;
+        if (notebookMenu != null) notebookMenu.RefreshNotebookUI();
         if (nextButton != null) nextButton.gameObject.SetActive(true);
         ShowCurrentStep();
     }
@@ -412,6 +423,7 @@ public class GreenhouseInteriorController : MonoBehaviour
         }
 
         queueIndex = 0;
+        if (notebookMenu != null) notebookMenu.RefreshNotebookUI();
         if (nextButton != null) nextButton.gameObject.SetActive(true);
         ShowCurrentStep();
     }
@@ -440,7 +452,9 @@ public class GreenhouseInteriorController : MonoBehaviour
         tabHeld = Input.GetKey(KeyCode.Tab);
 #endif
         bool canTab = currentPhase == FlowPhase.Scene0FreeView && !settingsOpen &&
-                      (bagMenu == null || !bagMenu.IsOpen) && (choiceUI == null || !choiceUI.IsOpen);
+                      (bagMenu == null || !bagMenu.IsOpen) &&
+                      (notebookMenu == null || !notebookMenu.IsOpen) &&
+                      (choiceUI == null || !choiceUI.IsOpen);
         bool activeTab = tabHeld && canTab;
         if (activeTab != wasTabHeld)
         {
@@ -450,6 +464,7 @@ public class GreenhouseInteriorController : MonoBehaviour
 
         if (currentPhase == FlowPhase.Scene0FreeView) return;
         if (bagMenu != null && bagMenu.IsOpen) return;
+        if (notebookMenu != null && notebookMenu.IsOpen) return;
         if (choiceUI != null && choiceUI.IsOpen) return;
         if (settingsOpen) return;
 
@@ -482,6 +497,7 @@ public class GreenhouseInteriorController : MonoBehaviour
         if (isFading || isTransitioning) return;
         if (currentPhase == FlowPhase.Scene0FreeView) return;
         if (bagMenu != null && bagMenu.IsOpen) return;
+        if (notebookMenu != null && notebookMenu.IsOpen) return;
         if (choiceUI != null && choiceUI.IsOpen) return;
         if (IsSettingsOpen()) return;
 
@@ -609,6 +625,7 @@ public class GreenhouseInteriorController : MonoBehaviour
     {
         if (isFading || isTransitioning || currentPhase != FlowPhase.Scene0FreeView) return;
         if (bagMenu != null && bagMenu.IsOpen) return;
+        if (notebookMenu != null && notebookMenu.IsOpen) return;
         if (choiceUI != null && choiceUI.IsOpen) return;
         if (IsSettingsOpen()) return;
 
@@ -630,6 +647,7 @@ public class GreenhouseInteriorController : MonoBehaviour
     {
         if (isFading || isTransitioning || currentPhase != FlowPhase.Scene0FreeView) return;
         if (bagMenu != null && bagMenu.IsOpen) return;
+        if (notebookMenu != null && notebookMenu.IsOpen) return;
         if (choiceUI != null && choiceUI.IsOpen) return;
         if (IsSettingsOpen()) return;
         StartCoroutine(TransitionBackToExteriorRoutine());

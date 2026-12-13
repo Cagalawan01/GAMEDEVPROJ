@@ -41,6 +41,7 @@ public class SchoolGroundsController : MonoBehaviour
     private bool isTransitioning = false;
     private Coroutine typingCoroutine;
     private SceneBagMenu bagMenu;
+    private NotebookMenu notebookMenu;
 
     private void Start()
     {
@@ -82,6 +83,11 @@ public class SchoolGroundsController : MonoBehaviour
         if (bagMenu == null) bagMenu = gameObject.AddComponent<SceneBagMenu>();
         bagMenu.Initialize(audioSource, clickClip);
 
+        notebookMenu = GetComponent<NotebookMenu>();
+        if (notebookMenu == null) notebookMenu = gameObject.AddComponent<NotebookMenu>();
+        notebookMenu.Initialize(audioSource, clickClip, () =>
+            !isFadingIn && !isTransitioning && !IsSettingsOpen() && (bagMenu == null || !bagMenu.IsOpen));
+
         if (dialoguePanel != null) dialoguePanel.SetActive(false);
         StartCoroutine(FadeInSceneRoutine());
     }
@@ -122,11 +128,8 @@ public class SchoolGroundsController : MonoBehaviour
     {
         if (isFadingIn || isTransitioning || isFreeView) return;
         if (bagMenu != null && bagMenu.IsOpen) return;
-        if (settingsMenu != null && settingsMenu.gameObject.activeInHierarchy)
-        {
-            CanvasGroup cg = settingsMenu.GetComponent<CanvasGroup>();
-            if (cg == null || cg.alpha > 0.05f) return;
-        }
+        if (notebookMenu != null && notebookMenu.IsOpen) return;
+        if (IsSettingsOpen()) return;
 
         bool advance = false;
 #if ENABLE_INPUT_SYSTEM
@@ -145,10 +148,19 @@ public class SchoolGroundsController : MonoBehaviour
         if (advance) OnAdvanceClicked();
     }
 
+    private bool IsSettingsOpen()
+    {
+        if (settingsMenu == null || !settingsMenu.gameObject.activeInHierarchy) return false;
+        CanvasGroup cg = settingsMenu.GetComponent<CanvasGroup>();
+        return cg == null || cg.alpha > 0.05f;
+    }
+
     public void OnAdvanceClicked()
     {
         if (isFadingIn || isTransitioning || isFreeView) return;
         if (bagMenu != null && bagMenu.IsOpen) return;
+        if (notebookMenu != null && notebookMenu.IsOpen) return;
+        if (IsSettingsOpen()) return;
 
         if (clickClip != null && audioSource != null)
         {
@@ -185,6 +197,9 @@ public class SchoolGroundsController : MonoBehaviour
     public void OnGreenhouseClicked()
     {
         if (isFadingIn || isTransitioning || !isFreeView) return;
+        if (bagMenu != null && bagMenu.IsOpen) return;
+        if (notebookMenu != null && notebookMenu.IsOpen) return;
+        if (IsSettingsOpen()) return;
         StartCoroutine(TransitionToGreenhouseRoutine());
     }
 

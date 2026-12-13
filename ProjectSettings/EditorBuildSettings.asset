@@ -26,6 +26,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/ClassroomScene.unity
     guid: 1f55006255233e9498bb372bbfa61bcf
+  - enabled: 1
+    path: Assets/Scenes/FestivalCourtyardScene.unity
+    guid: 79564de85937c704db08db81edc4555d
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

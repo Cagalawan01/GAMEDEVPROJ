@@ -164,6 +164,7 @@ public class ClassroomController : MonoBehaviour
     private readonly Dictionary<Image, Vector2> portraitBasePositions = new Dictionary<Image, Vector2>();
     private readonly Dictionary<Image, string> portraitCharacters = new Dictionary<Image, string>();
     private SceneBagMenu bagMenu;
+    private NotebookMenu notebookMenu;
     private DialogueChoiceUI choiceUI;
 
     private void Start()
@@ -219,6 +220,13 @@ public class ClassroomController : MonoBehaviour
         choiceUI = GetComponent<DialogueChoiceUI>();
         if (choiceUI == null) choiceUI = gameObject.AddComponent<DialogueChoiceUI>();
         choiceUI.Initialize(audioSource, clickClip, hoverClip);
+
+        notebookMenu = GetComponent<NotebookMenu>();
+        if (notebookMenu == null) notebookMenu = gameObject.AddComponent<NotebookMenu>();
+        notebookMenu.Initialize(audioSource, clickClip, () =>
+            !isFading && !isTransitioning && !IsSettingsOpen() &&
+            (bagMenu == null || !bagMenu.IsOpen) &&
+            (choiceUI == null || !choiceUI.IsOpen));
 
         CaptureBasePosition(centerPortraitImage);
         CaptureBasePosition(leftPortraitImage);
@@ -382,6 +390,7 @@ public class ClassroomController : MonoBehaviour
             rightSprite: "ms_hart_serious", rightSpeaking: false));
 
         queueIndex = 0;
+        if (notebookMenu != null) notebookMenu.RefreshNotebookUI();
         if (nextButton != null) nextButton.gameObject.SetActive(true);
         ShowCurrentLine();
     }
@@ -444,6 +453,7 @@ public class ClassroomController : MonoBehaviour
         }
 
         queueIndex = 0;
+        if (notebookMenu != null) notebookMenu.RefreshNotebookUI();
         if (nextButton != null) nextButton.gameObject.SetActive(true);
         ShowCurrentLine();
     }
@@ -498,6 +508,7 @@ public class ClassroomController : MonoBehaviour
     {
         if (isFading || isTransitioning || currentPhase != FlowPhase.FreeLook) return false;
         if (bagMenu != null && bagMenu.IsOpen) return false;
+        if (notebookMenu != null && notebookMenu.IsOpen) return false;
         if (choiceUI != null && choiceUI.IsOpen) return false;
         return !IsSettingsOpen();
     }
@@ -536,7 +547,9 @@ public class ClassroomController : MonoBehaviour
         tabHeld = Input.GetKey(KeyCode.Tab);
 #endif
         bool canTab = currentPhase == FlowPhase.FreeLook && !settingsOpen &&
-                      (bagMenu == null || !bagMenu.IsOpen) && (choiceUI == null || !choiceUI.IsOpen);
+                      (bagMenu == null || !bagMenu.IsOpen) &&
+                      (notebookMenu == null || !notebookMenu.IsOpen) &&
+                      (choiceUI == null || !choiceUI.IsOpen);
         bool activeTab = tabHeld && canTab;
         if (activeTab != wasTabHeld)
         {
@@ -546,6 +559,7 @@ public class ClassroomController : MonoBehaviour
 
         if (currentPhase == FlowPhase.FreeLook || currentPhase == FlowPhase.ChapterTransitionHold) return;
         if (bagMenu != null && bagMenu.IsOpen) return;
+        if (notebookMenu != null && notebookMenu.IsOpen) return;
         if (choiceUI != null && choiceUI.IsOpen) return;
         if (settingsOpen) return;
 
@@ -578,6 +592,7 @@ public class ClassroomController : MonoBehaviour
         if (isFading || isTransitioning) return;
         if (currentPhase == FlowPhase.FreeLook || currentPhase == FlowPhase.ChapterTransitionHold) return;
         if (bagMenu != null && bagMenu.IsOpen) return;
+        if (notebookMenu != null && notebookMenu.IsOpen) return;
         if (choiceUI != null && choiceUI.IsOpen) return;
         if (IsSettingsOpen()) return;
 
@@ -671,6 +686,7 @@ public class ClassroomController : MonoBehaviour
             SheetTaken = true;
             GameInventory.AddItem("Lantern Committee Sheet");
             if (bagMenu != null) bagMenu.RefreshBagUI();
+            if (notebookMenu != null) notebookMenu.RefreshNotebookUI();
             if (signUpSheetHotspotButton != null) signUpSheetHotspotButton.gameObject.SetActive(false);
             if (objectiveBodyText != null)
             {
@@ -683,6 +699,7 @@ public class ClassroomController : MonoBehaviour
             PressedFlowerTaken = true;
             GameInventory.AddItem("Pressed Blue Flower");
             if (bagMenu != null) bagMenu.RefreshBagUI();
+            if (notebookMenu != null) notebookMenu.RefreshNotebookUI();
             if (pressedFlowerHotspotButton != null) pressedFlowerHotspotButton.gameObject.SetActive(false);
             CloseInspectModal(true);
         }
@@ -750,6 +767,7 @@ public class ClassroomController : MonoBehaviour
         SheetSigned = true;
         GameInventory.RemoveItem("Lantern Committee Sheet");
         if (bagMenu != null) bagMenu.RefreshBagUI();
+        if (notebookMenu != null) notebookMenu.RefreshNotebookUI();
         if (hanaHotspotButton != null) hanaHotspotButton.gameObject.SetActive(false);
 
         if (inspectActionBar != null) inspectActionBar.SetActive(false);

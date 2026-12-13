@@ -6,6 +6,14 @@ using TMPro;
 public class SchoolPrologueController : MonoBehaviour
 {
     public static bool VisitedPrologue = false;
+    public static bool HasCollectedBlueFlowerStatic = false;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetPrologueStatics()
+    {
+        VisitedPrologue = false;
+        HasCollectedBlueFlowerStatic = false;
+    }
 
     [Header("UI References")]
     [SerializeField] private GameObject speakerPlateObject;
@@ -103,6 +111,7 @@ public class SchoolPrologueController : MonoBehaviour
     private bool isExaminingBagItem = false;
     private bool isTransitioningToGrounds = false;
     private readonly System.Collections.Generic.List<string> bagItems = new System.Collections.Generic.List<string>();
+    private NotebookMenu notebookMenu;
 
     private const string BLUE_FLOWER_PICKUP_DIALOGUE = "Adrian said to bring one. It's already here, as if someone expected me";
 
@@ -112,10 +121,12 @@ public class SchoolPrologueController : MonoBehaviour
     private void Awake()
     {
         VisitedPrologue = true;
+        HasCollectedBlueFlowerStatic = false;
         GameInventory.Clear();
         GreenhouseController.ResetState();
         GreenhouseInteriorController.ResetChapter1Flags();
         ClassroomController.ResetState();
+        FestivalCourtyardController.ResetScene2Flags();
         CleanupUnwantedElements();
         EnsureSceneSprites();
         EnsureMemorialPosterUI();
@@ -307,6 +318,7 @@ public class SchoolPrologueController : MonoBehaviour
     {
         if (isInspectingMemorial) return true;
         if (bagPanel != null && bagPanel.activeSelf) return true;
+        if (notebookMenu != null && notebookMenu.IsOpen) return true;
         if (saveArchiveMenu != null && saveArchiveMenu.IsOpen) return true;
         if (settingsMenu != null && settingsMenu.gameObject.activeInHierarchy)
         {
@@ -1446,12 +1458,9 @@ public class SchoolPrologueController : MonoBehaviour
 
     public void ToggleBag()
     {
-        if (settingsMenu != null && settingsMenu.gameObject.activeInHierarchy)
-        {
-            CanvasGroup cg = settingsMenu.GetComponent<CanvasGroup>();
-            if (cg == null || cg.alpha > 0.05f) return;
-        }
+        if (IsSettingsOpen()) return;
         if (saveArchiveMenu != null && saveArchiveMenu.IsOpen) return;
+        if (notebookMenu != null && notebookMenu.IsOpen) return;
 
         EnsureBagUI();
         if (bagPanel == null) return;
@@ -1767,6 +1776,7 @@ public class SchoolPrologueController : MonoBehaviour
 
         isPendingFlowerChoice = false;
         hasCollectedBlueFlower = true;
+        HasCollectedBlueFlowerStatic = true;
 
         if (flowerChoiceBar != null)
         {
@@ -1778,6 +1788,7 @@ public class SchoolPrologueController : MonoBehaviour
             bagItems.Add("Dried Blue Flower");
             GameInventory.AddItem("Dried Blue Flower");
         }
+        if (notebookMenu != null) notebookMenu.RefreshNotebookUI();
         if (bagBadgeText != null)
         {
             bagBadgeText.text = bagItems.Count.ToString();
@@ -2335,6 +2346,14 @@ public class SchoolPrologueController : MonoBehaviour
             saveArchiveMenu = Object.FindAnyObjectByType<SaveArchiveMenu>(FindObjectsInactive.Include);
         }
 
+        notebookMenu = GetComponent<NotebookMenu>();
+        if (notebookMenu == null) notebookMenu = gameObject.AddComponent<NotebookMenu>();
+        notebookMenu.Initialize(audioSource, clickClip, () =>
+            !isTransitioningToGrounds && !isInspectingMemorial && !isPendingFlowerChoice &&
+            (bagPanel == null || !bagPanel.activeSelf) &&
+            (saveArchiveMenu == null || !saveArchiveMenu.IsOpen) &&
+            !IsSettingsOpen());
+
         if (PlayerPrefs.GetInt("IsLoadingFromSave", 0) == 1)
         {
             PlayerPrefs.SetInt("IsLoadingFromSave", 0);
@@ -2349,6 +2368,13 @@ public class SchoolPrologueController : MonoBehaviour
         ShowLine(currentLineIndex);
     }
 
+    private bool IsSettingsOpen()
+    {
+        if (settingsMenu == null || !settingsMenu.gameObject.activeInHierarchy) return false;
+        CanvasGroup cg = settingsMenu.GetComponent<CanvasGroup>();
+        return cg == null || cg.alpha > 0.05f;
+    }
+
     private bool IsPopupOpen()
     {
         if (isInspectingMemorial)
@@ -2361,18 +2387,19 @@ public class SchoolPrologueController : MonoBehaviour
             return true;
         }
 
+        if (notebookMenu != null && notebookMenu.IsOpen)
+        {
+            return true;
+        }
+
         if (saveArchiveMenu != null && saveArchiveMenu.IsOpen)
         {
             return true;
         }
 
-        if (settingsMenu != null && settingsMenu.gameObject.activeInHierarchy)
+        if (IsSettingsOpen())
         {
-            CanvasGroup cg = settingsMenu.GetComponent<CanvasGroup>();
-            if (cg == null || cg.alpha > 0.05f)
-            {
-                return true;
-            }
+            return true;
         }
 
         return false;
@@ -2389,6 +2416,7 @@ public class SchoolPrologueController : MonoBehaviour
 #if ENABLE_INPUT_SYSTEM
         if (UnityEngine.InputSystem.Keyboard.current != null)
         {
+            if (notebookMenu != null && notebookMenu.IsOpen) return;
             if (UnityEngine.InputSystem.Keyboard.current.iKey.wasPressedThisFrame && !isInspectingMemorial)
             {
                 ToggleBag();
@@ -2409,6 +2437,7 @@ public class SchoolPrologueController : MonoBehaviour
             }
         }
 #elif ENABLE_LEGACY_INPUT_MANAGER
+        if (notebookMenu != null && notebookMenu.IsOpen) return;
         if (Input.GetKeyDown(KeyCode.I) && !isInspectingMemorial)
         {
             ToggleBag();

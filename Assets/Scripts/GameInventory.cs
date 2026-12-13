@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEngine;
 
 public static class GameInventory
 {
@@ -36,6 +37,13 @@ public static class GameInventory
         {
             return "The petals are pressed flat with careful folds.";
         }
+        if (itemName == "Festival Schedule Card")
+        {
+            bool highlighted = PlayerPrefs.GetInt("CLUE_ORIGINAL_SCHEDULE", 0) == 1;
+            return highlighted
+                ? "Doors 3:00, Lantern walk 4:30, Speech 5:00. (4:30 line highlighted in your Notebook.)"
+                : "Doors 3:00, Lantern walk 4:30, Speech 5:00.";
+        }
         return "";
     }
 
@@ -52,6 +60,10 @@ public static class GameInventory
         if (itemName == "Pressed Blue Flower")
         {
             return "item_pressed_flower";
+        }
+        if (itemName == "Festival Schedule Card")
+        {
+            return "item_schedule_card";
         }
         return "blue_flower_item";
     }

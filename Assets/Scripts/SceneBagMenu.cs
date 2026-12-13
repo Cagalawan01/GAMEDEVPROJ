@@ -129,6 +129,8 @@ public class SceneBagMenu : MonoBehaviour
 #endif
         if (pressedI)
         {
+            NotebookMenu nb = GetComponent<NotebookMenu>();
+            if (nb != null && nb.IsOpen) return;
             if (previewModal != null && previewModal.activeSelf) ClosePreview();
             else ToggleBag();
         }
@@ -522,6 +524,9 @@ public class SceneBagMenu : MonoBehaviour
 
     public void ToggleBag()
     {
+        NotebookMenu nb = GetComponent<NotebookMenu>();
+        if (nb != null && nb.IsOpen) return;
+
         EnsureBagUI();
         if (bagPanel == null) return;
 
