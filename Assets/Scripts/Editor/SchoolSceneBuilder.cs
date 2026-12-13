@@ -551,7 +551,7 @@ public static class SchoolSceneBuilder
         }
     }
 
-    private static SettingsMenu BuildInGameSettingsPopup(
+    public static SettingsMenu BuildInGameSettingsPopup(
         Canvas canvas,
         AudioSource bgmSource,
         TMP_FontAsset fontAsset,

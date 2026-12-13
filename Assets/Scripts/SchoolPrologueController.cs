@@ -5,6 +5,8 @@ using TMPro;
 
 public class SchoolPrologueController : MonoBehaviour
 {
+    public static bool VisitedPrologue = false;
+
     [Header("UI References")]
     [SerializeField] private GameObject speakerPlateObject;
     [SerializeField] private TextMeshProUGUI speakerNameText;
@@ -97,6 +99,9 @@ public class SchoolPrologueController : MonoBehaviour
     private int selectedBagSlot = -1;
     private TextMeshProUGUI bagExamineTitle;
     private TextMeshProUGUI bagExamineDesc;
+    private Button bagExamineButton;
+    private bool isExaminingBagItem = false;
+    private bool isTransitioningToGrounds = false;
     private readonly System.Collections.Generic.List<string> bagItems = new System.Collections.Generic.List<string>();
 
     private const string BLUE_FLOWER_PICKUP_DIALOGUE = "Adrian said to bring one. It's already here, as if someone expected me";
@@ -106,6 +111,11 @@ public class SchoolPrologueController : MonoBehaviour
 
     private void Awake()
     {
+        VisitedPrologue = true;
+        GameInventory.Clear();
+        GreenhouseController.ResetState();
+        GreenhouseInteriorController.ResetChapter1Flags();
+        ClassroomController.ResetState();
         CleanupUnwantedElements();
         EnsureSceneSprites();
         EnsureMemorialPosterUI();
@@ -1279,37 +1289,33 @@ public class SchoolPrologueController : MonoBehaviour
             closeObj.GetComponent<Image>().color = new Color(1f, 1f, 1f, 0f);
             closeObj.GetComponent<Button>().onClick.AddListener(CloseBag);
 
-            // 8 Slots Grid aligned over the 4x2 sakura boxes
-            GameObject grid = new GameObject("SlotsGrid", typeof(RectTransform), typeof(GridLayoutGroup));
-            grid.transform.SetParent(win.transform, false);
-            RectTransform gr = grid.GetComponent<RectTransform>();
-            gr.anchorMin = new Vector2(0.080f, 0.312f);
-            gr.anchorMax = new Vector2(0.925f, 0.795f);
-            gr.offsetMin = Vector2.zero;
-            gr.offsetMax = Vector2.zero;
-
-            GridLayoutGroup glg = grid.GetComponent<GridLayoutGroup>();
-            glg.cellSize = new Vector2(174f, 146f);
-            glg.spacing = new Vector2(14f, 18f);
-            glg.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-            glg.constraintCount = 4;
-            glg.childAlignment = TextAnchor.MiddleCenter;
-
+            // 8 Slots placed over the 4x2 sakura boxes by exact normalized anchors
             Sprite selectedBorderSprite = LoadResourceSprite("bag_slot_selected");
+            float[] colMinX = { 0.0835f, 0.2983f, 0.5122f, 0.7261f };
+            float[] colMaxX = { 0.2803f, 0.4951f, 0.7090f, 0.9229f };
+            float[] rowMinY = { 0.5646f, 0.3166f };
+            float[] rowMaxY = { 0.7916f, 0.5422f };
 
             for (int i = 0; i < 8; i++)
             {
+                int row = i / 4;
+                int col = i % 4;
                 int slotIdx = i;
                 GameObject sObj = new GameObject($"Slot_{i}", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
-                sObj.transform.SetParent(grid.transform, false);
+                sObj.transform.SetParent(win.transform, false);
+                RectTransform sRect = sObj.GetComponent<RectTransform>();
+                sRect.anchorMin = new Vector2(colMinX[col], rowMinY[row]);
+                sRect.anchorMax = new Vector2(colMaxX[col], rowMaxY[row]);
+                sRect.offsetMin = Vector2.zero;
+                sRect.offsetMax = Vector2.zero;
                 sObj.GetComponent<Image>().color = new Color(1f, 1f, 1f, 0f);
 
                 // Ornate gold selection border (hidden until this item is selected)
                 GameObject selObj = new GameObject("SelectedBorder", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
                 selObj.transform.SetParent(sObj.transform, false);
                 RectTransform sr = selObj.GetComponent<RectTransform>();
-                sr.anchorMin = new Vector2(-0.07f, -0.045f);
-                sr.anchorMax = new Vector2(1.015f, 1.055f);
+                sr.anchorMin = new Vector2(-0.0847f, -0.0848f);
+                sr.anchorMax = new Vector2(1.0641f, 1.0614f);
                 sr.offsetMin = Vector2.zero;
                 sr.offsetMax = Vector2.zero;
                 Image selImg = selObj.GetComponent<Image>();
@@ -1369,7 +1375,7 @@ public class SchoolPrologueController : MonoBehaviour
             exTitleObj.transform.SetParent(exBox.transform, false);
             RectTransform etr = exTitleObj.GetComponent<RectTransform>();
             etr.anchorMin = new Vector2(0.02f, 0.56f);
-            etr.anchorMax = new Vector2(0.98f, 0.92f);
+            etr.anchorMax = new Vector2(0.77f, 0.92f);
             etr.offsetMin = Vector2.zero;
             etr.offsetMax = Vector2.zero;
             bagExamineTitle = exTitleObj.GetComponent<TextMeshProUGUI>();
@@ -1386,7 +1392,7 @@ public class SchoolPrologueController : MonoBehaviour
             exDescObj.transform.SetParent(exBox.transform, false);
             RectTransform edr = exDescObj.GetComponent<RectTransform>();
             edr.anchorMin = new Vector2(0.02f, 0.08f);
-            edr.anchorMax = new Vector2(0.98f, 0.56f);
+            edr.anchorMax = new Vector2(0.77f, 0.56f);
             edr.offsetMin = Vector2.zero;
             edr.offsetMax = Vector2.zero;
             bagExamineDesc = exDescObj.GetComponent<TextMeshProUGUI>();
@@ -1399,6 +1405,40 @@ public class SchoolPrologueController : MonoBehaviour
             Outline edShadow = exDescObj.AddComponent<Outline>();
             edShadow.effectColor = new Color(0.28f, 0.10f, 0.14f, 0.92f);
             edShadow.effectDistance = new Vector2(1f, -1f);
+
+            // Examine button on the right of ExamineBar
+            GameObject exBtnObj = new GameObject("ExamineButton", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button), typeof(Outline));
+            exBtnObj.transform.SetParent(exBox.transform, false);
+            RectTransform exBtnRect = exBtnObj.GetComponent<RectTransform>();
+            exBtnRect.anchorMin = new Vector2(0.79f, 0.16f);
+            exBtnRect.anchorMax = new Vector2(0.98f, 0.84f);
+            exBtnRect.offsetMin = Vector2.zero;
+            exBtnRect.offsetMax = Vector2.zero;
+            exBtnObj.GetComponent<Image>().color = new Color(0.76f, 0.34f, 0.44f, 0.96f);
+            Outline exBtnOl = exBtnObj.GetComponent<Outline>();
+            exBtnOl.effectColor = new Color(0.96f, 0.84f, 0.54f, 0.95f);
+            exBtnOl.effectDistance = new Vector2(1.5f, -1.5f);
+
+            GameObject exBtnTxtObj = new GameObject("Text", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+            exBtnTxtObj.transform.SetParent(exBtnObj.transform, false);
+            RectTransform exBtnTxtRect = exBtnTxtObj.GetComponent<RectTransform>();
+            exBtnTxtRect.anchorMin = Vector2.zero;
+            exBtnTxtRect.anchorMax = Vector2.one;
+            exBtnTxtRect.offsetMin = Vector2.zero;
+            exBtnTxtRect.offsetMax = Vector2.zero;
+            TextMeshProUGUI exBtnTmp = exBtnTxtObj.GetComponent<TextMeshProUGUI>();
+            exBtnTmp.text = "Examine";
+            if (font != null) exBtnTmp.font = font;
+            exBtnTmp.fontSize = 17;
+            exBtnTmp.fontStyle = FontStyles.Bold;
+            exBtnTmp.alignment = TextAlignmentOptions.Center;
+            exBtnTmp.color = Color.white;
+            exBtnTmp.raycastTarget = false;
+
+            bagExamineButton = exBtnObj.GetComponent<Button>();
+            bagExamineButton.navigation = new Navigation { mode = Navigation.Mode.None };
+            bagExamineButton.onClick.AddListener(OnBagExamineClicked);
+            exBtnObj.SetActive(false);
 
             bagPanel.SetActive(false);
         }
@@ -1565,6 +1605,7 @@ public class SchoolPrologueController : MonoBehaviour
 
         if (bagExamineTitle != null) bagExamineTitle.text = "Bag";
         if (bagExamineDesc != null) bagExamineDesc.text = "Click an item to select and inspect it.";
+        if (bagExamineButton != null) bagExamineButton.gameObject.SetActive(false);
     }
 
     private void OnBagSlotClicked(int slotIdx)
@@ -1596,6 +1637,31 @@ public class SchoolPrologueController : MonoBehaviour
                 ? "the petals are paper-thin and the stem is tied with blue thread"
                 : "Item collected.";
         }
+        if (bagExamineButton != null) bagExamineButton.gameObject.SetActive(true);
+    }
+
+    public void OnBagExamineClicked()
+    {
+        if (selectedBagSlot < 0 || selectedBagSlot >= bagItems.Count) return;
+
+        string itemName = bagItems[selectedBagSlot];
+        string desc = itemName == "Dried Blue Flower"
+            ? "the petals are paper-thin and the stem is tied with blue thread"
+            : "Item collected.";
+
+        if (bagPanel != null)
+        {
+            if (bagAnimCoroutine != null)
+            {
+                StopCoroutine(bagAnimCoroutine);
+                bagAnimCoroutine = null;
+            }
+            bagPanel.SetActive(false);
+        }
+
+        isExaminingBagItem = true;
+        Sprite flowerSprite = LoadResourceSprite("blue_flower_item");
+        InspectItem(flowerSprite, desc, isMemorialPoster: false);
     }
 
     private IEnumerator AnimateSlotSelectionRoutine(int slotIdx)
@@ -1710,6 +1776,7 @@ public class SchoolPrologueController : MonoBehaviour
         if (!bagItems.Contains("Dried Blue Flower"))
         {
             bagItems.Add("Dried Blue Flower");
+            GameInventory.AddItem("Dried Blue Flower");
         }
         if (bagBadgeText != null)
         {
@@ -2096,6 +2163,116 @@ public class SchoolPrologueController : MonoBehaviour
             if (dialogueFadeCoroutine != null) StopCoroutine(dialogueFadeCoroutine);
             dialogueFadeCoroutine = StartCoroutine(FadeOutDialoguePanelRoutine(0.20f));
         }
+
+        if (isExaminingBagItem)
+        {
+            isExaminingBagItem = false;
+            if (!isTransitioningToGrounds)
+            {
+                StartCoroutine(TransitionToSchoolGroundsRoutine());
+            }
+        }
+    }
+
+    private IEnumerator TransitionToSchoolGroundsRoutine()
+    {
+        isTransitioningToGrounds = true;
+        isFreeView = false;
+
+        // 1. Hold on the scene for a beat while ambient sound (BGM) fades out
+        float startBgmVol = schoolBgmSource != null ? schoolBgmSource.volume : 0f;
+        float holdDur = 0.90f;
+        float elapsed = 0f;
+        while (elapsed < holdDur)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            if (schoolBgmSource != null)
+            {
+                schoolBgmSource.volume = Mathf.Lerp(startBgmVol, 0f, Mathf.Clamp01(elapsed / holdDur));
+            }
+            yield return null;
+        }
+        if (schoolBgmSource != null)
+        {
+            schoolBgmSource.Stop();
+            schoolBgmSource.volume = startBgmVol;
+        }
+
+        // 2. SFX: a single bicycle bell, while the old scene is still visible
+        AudioClip bellClip = Resources.Load<AudioClip>("bicycle_bell");
+        if (bellClip != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(bellClip, SettingsMenu.GlobalSoundVolume * 0.9f);
+        }
+        yield return new WaitForSecondsRealtime(0.75f);
+
+        // Create full-screen black fade overlay
+        GameObject fadeObj = new GameObject("TransitionBlackOverlay", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(CanvasGroup));
+        fadeObj.transform.SetParent(transform, false);
+        fadeObj.transform.SetAsLastSibling();
+        RectTransform fr = fadeObj.GetComponent<RectTransform>();
+        fr.anchorMin = Vector2.zero;
+        fr.anchorMax = Vector2.one;
+        fr.offsetMin = Vector2.zero;
+        fr.offsetMax = Vector2.zero;
+        fadeObj.GetComponent<Image>().color = Color.black;
+        CanvasGroup fadeCg = fadeObj.GetComponent<CanvasGroup>();
+        fadeCg.alpha = 0f;
+        fadeCg.blocksRaycasts = true;
+
+        // 3. Slow fade to black, about 1.5 seconds
+        float fadeOutDur = 1.5f;
+        elapsed = 0f;
+        while (elapsed < fadeOutDur)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            fadeCg.alpha = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / fadeOutDur));
+            yield return null;
+        }
+        fadeCg.alpha = 1f;
+
+        // 4. Hold on black, 1 second. Footsteps on gravel.
+        AudioClip stepsClip = Resources.Load<AudioClip>("gravel_footsteps");
+        if (stepsClip != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(stepsClip, SettingsMenu.GlobalSoundVolume * 0.85f);
+        }
+        yield return new WaitForSecondsRealtime(1.0f);
+
+        SchoolGroundsController.ReturningFromGreenhouse = false;
+        // 5. Load SchoolGroundsScene (or fallback in-place fade-in if scene not in BuildSettings yet)
+        if (Application.CanStreamedLevelBeLoaded("SchoolGroundsScene"))
+        {
+            UnityEngine.SceneManagement.SceneManager.LoadScene("SchoolGroundsScene");
+        }
+        else
+        {
+            Transform bgTf = transform.Find("CherryBlossomBackground");
+            if (bgTf != null)
+            {
+                Image bgImg = bgTf.GetComponent<Image>();
+                Sprite duskBg = LoadResourceSprite("bg_school_grounds_dusk");
+                if (bgImg != null && duskBg != null)
+                {
+                    bgImg.sprite = duskBg;
+                    bgImg.color = Color.white;
+                }
+            }
+            if (memorialPosterButton != null) memorialPosterButton.gameObject.SetActive(false);
+            if (noticeBoardButton != null) noticeBoardButton.gameObject.SetActive(false);
+            if (tarpLanternsButton != null) tarpLanternsButton.gameObject.SetActive(false);
+
+            float fadeInDur = 1.25f;
+            elapsed = 0f;
+            while (elapsed < fadeInDur)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                fadeCg.alpha = Mathf.Lerp(1f, 0f, Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / fadeInDur)));
+                yield return null;
+            }
+            Destroy(fadeObj);
+            ShowInspectionDialogue("It's strange how quiet it is. Last year, this whole path would have been full of voices.");
+        }
     }
 
     private IEnumerator FadeInspectModalRoutine(float fromAlpha, float toAlpha, float duration, bool deactivateOnComplete)
@@ -2217,10 +2394,18 @@ public class SchoolPrologueController : MonoBehaviour
                 ToggleBag();
                 return;
             }
-            if (bagPanel != null && bagPanel.activeSelf && UnityEngine.InputSystem.Keyboard.current.escapeKey.wasPressedThisFrame)
+            if (bagPanel != null && bagPanel.activeSelf)
             {
-                CloseBag();
-                return;
+                if (UnityEngine.InputSystem.Keyboard.current.qKey.wasPressedThisFrame && selectedBagSlot >= 0)
+                {
+                    OnBagExamineClicked();
+                    return;
+                }
+                if (UnityEngine.InputSystem.Keyboard.current.escapeKey.wasPressedThisFrame)
+                {
+                    CloseBag();
+                    return;
+                }
             }
         }
 #elif ENABLE_LEGACY_INPUT_MANAGER

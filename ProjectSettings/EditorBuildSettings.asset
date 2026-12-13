@@ -14,6 +14,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SchoolScene.unity
     guid: f188f63f060e3e44ca6fc708e854a544
+  - enabled: 1
+    path: Assets/Scenes/SchoolGroundsScene.unity
+    guid: c10f5708a86807741969d5ee08fd5fe9
+  - enabled: 1
+    path: Assets/Scenes/GreenhouseScene.unity
+    guid: 9d034b4d89c479e4c90a3c514a993607
+  - enabled: 1
+    path: Assets/Scenes/GreenhouseInteriorScene.unity
+    guid: 8e7eebf257de3ff44b10aca7dd582ace
+  - enabled: 1
+    path: Assets/Scenes/ClassroomScene.unity
+    guid: 1f55006255233e9498bb372bbfa61bcf
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

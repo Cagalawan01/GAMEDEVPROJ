@@ -404,6 +404,7 @@ public class SettingsMenu : MonoBehaviour
         if (settingsPanel != null)
         {
             settingsPanel.SetActive(true);
+            settingsPanel.transform.SetAsLastSibling();
         }
         else
         {

@@ -1,34 +1,7 @@
 fileFormatVersion: 2
 guid: 7d0f1661475ca3a4abd9544742615d6d
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: 6771468673012127978
-    second: blood_confirm_splatter_0
-  - first:
-      213: 652113907097813726
-    second: blood_confirm_splatter_1
-  - first:
-      213: 5046199894328065204
-    second: blood_confirm_splatter_2
-  - first:
-      213: -5030377844729642664
-    second: blood_confirm_splatter_3
-  - first:
-      213: 2027438537082588873
-    second: blood_confirm_splatter_4
-  - first:
-      213: -5608326016322731216
-    second: blood_confirm_splatter_5
-  - first:
-      213: 1938440327819466333
-    second: blood_confirm_splatter_6
-  - first:
-      213: 1237214976050984432
-    second: blood_confirm_splatter_7
-  - first:
-      213: 6794839638415793725
-    second: blood_confirm_splatter_8
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -70,7 +43,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -124,19 +97,7 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites:
-    - serializedVersion: 2
-      name: blood_confirm_splatter_0
-      rect:
-        serializedVersion: 2
-        x: 53
-        y: 633
-        width: 38
-        height: 38
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+    sprites: []
       outline: []
       physicsShape: []
       tessellationDetail: -1

@@ -9,6 +9,8 @@ public class InteractableItemHighlight : MonoBehaviour, IPointerEnterHandler, IP
     [SerializeField] private Image targetImage;
     [SerializeField] private Image highlightOverlay;
     [SerializeField] private SchoolPrologueController controller;
+    [SerializeField] private GreenhouseController greenhouseController;
+    [SerializeField] private ClassroomController classroomController;
     [SerializeField] [Range(0.2f, 1f)] private float highlightIntensity = 0.55f;
 
     private Coroutine fadeRoutine;
@@ -44,6 +46,22 @@ public class InteractableItemHighlight : MonoBehaviour, IPointerEnterHandler, IP
             if (controller == null)
             {
                 controller = Object.FindAnyObjectByType<SchoolPrologueController>();
+            }
+        }
+        if (greenhouseController == null)
+        {
+            greenhouseController = GetComponentInParent<GreenhouseController>();
+            if (greenhouseController == null)
+            {
+                greenhouseController = Object.FindAnyObjectByType<GreenhouseController>();
+            }
+        }
+        if (classroomController == null)
+        {
+            classroomController = GetComponentInParent<ClassroomController>();
+            if (classroomController == null)
+            {
+                classroomController = Object.FindAnyObjectByType<ClassroomController>();
             }
         }
         EnsureOverlay();
@@ -86,12 +104,20 @@ public class InteractableItemHighlight : MonoBehaviour, IPointerEnterHandler, IP
         }
     }
 
+    private bool CanHighlight()
+    {
+        if (controller != null) return controller.CanHighlightItems();
+        if (greenhouseController != null) return greenhouseController.CanHighlightItems();
+        if (classroomController != null) return classroomController.CanHighlightItems();
+        return true;
+    }
+
     public void OnPointerEnter(PointerEventData eventData)
     {
         isHovered = true;
 
         // Do not highlight if dialogue is playing, inspection is active, or a popup is open
-        if (controller != null && !controller.CanHighlightItems())
+        if (!CanHighlight())
         {
             return;
         }
@@ -99,6 +125,14 @@ public class InteractableItemHighlight : MonoBehaviour, IPointerEnterHandler, IP
         if (controller != null)
         {
             controller.PlayHoverSound();
+        }
+        else if (greenhouseController != null)
+        {
+            greenhouseController.PlayHoverSound();
+        }
+        else if (classroomController != null)
+        {
+            classroomController.PlayHoverSound();
         }
 
         SetHighlight(true);
@@ -114,14 +148,14 @@ public class InteractableItemHighlight : MonoBehaviour, IPointerEnterHandler, IP
     {
         if (isHovered)
         {
-            if (controller != null && !controller.CanHighlightItems())
+            if (!CanHighlight())
             {
                 if (highlightOverlay != null && highlightOverlay.color.a > 0.01f)
                 {
                     SetHighlight(false);
                 }
             }
-            else if (controller != null && controller.CanHighlightItems())
+            else
             {
                 if (highlightOverlay != null && highlightOverlay.color.a < 0.05f && fadeRoutine == null)
                 {

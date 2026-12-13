@@ -622,11 +622,18 @@ public class SaveArchiveMenu : MonoBehaviour
         {
             SchoolPrologueController prologue = Object.FindAnyObjectByType<SchoolPrologueController>();
             int lineIdx = prologue != null ? prologue.CurrentLineIndex : 0;
-            string chapterName = prologue != null ? prologue.CurrentSaveChapterName : "First Day of School";
+            string activeScene = SceneManager.GetActiveScene().name;
+            string defaultChapter = activeScene == "SchoolGroundsScene"
+                ? "Chapter I \u2014 School Grounds"
+                : (activeScene == "GreenhouseScene"
+                    ? "Chapter I \u2014 The Greenhouse"
+                    : (activeScene == "GreenhouseInteriorScene"
+                        ? "Chapter I \u2014 Inside the Greenhouse"
+                        : (activeScene == "ClassroomScene" ? "Chapter I \u2014 Classroom, Morning" : "First Day of School")));
+            string chapterName = prologue != null ? prologue.CurrentSaveChapterName : defaultChapter;
             string slotPrefix = (globalSlot + 1).ToString("D2");
             string saveTitle = $"{slotPrefix}. {chapterName}";
             string timestamp = System.DateTime.Now.ToString("yyyy.MM.dd  HH:mm");
-            string activeScene = SceneManager.GetActiveScene().name;
 
             string playerName = PlayerPrefs.GetString(OpeningSceneController.PLAYER_NAME_PREF_KEY, "Player");
 

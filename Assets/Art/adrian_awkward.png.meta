@@ -1,0 +1,483 @@
+fileFormatVersion: 2
+guid: 6217a7034a69b8e45b0ae907d582ee6b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5989967159540753778
+    second: adrian_awkward_0
+  - first:
+      213: 7646270227526098857
+    second: adrian_awkward_1
+  - first:
+      213: 7952434393373857197
+    second: adrian_awkward_2
+  - first:
+      213: -8932697004003432870
+    second: adrian_awkward_3
+  - first:
+      213: -1612816766965864574
+    second: adrian_awkward_4
+  - first:
+      213: -4764607495377325966
+    second: adrian_awkward_5
+  - first:
+      213: -8616389863057664673
+    second: adrian_awkward_6
+  - first:
+      213: 3906982086383941058
+    second: adrian_awkward_7
+  - first:
+      213: -4390367492246233922
+    second: adrian_awkward_8
+  - first:
+      213: 3312404461762792549
+    second: adrian_awkward_9
+  - first:
+      213: 9001535867456427607
+    second: adrian_awkward_10
+  - first:
+      213: -7183614062594821045
+    second: adrian_awkward_11
+  - first:
+      213: -5484154528312568406
+    second: adrian_awkward_12
+  - first:
+      213: -8536172211599086997
+    second: adrian_awkward_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: adrian_awkward_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 0
+        width: 700
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 275aea83563a02350800000000000000
+      internalID: 5989967159540753778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: adrian_awkward_1
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 970
+        width: 48
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9af9650a2420d1a60800000000000000
+      internalID: 7646270227526098857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: adrian_awkward_2
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 758
+        width: 80
+        height: 266
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da5d5ac62f8bc5e60800000000000000
+      internalID: 7952434393373857197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: adrian_awkward_3
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 1011
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a56ed2ef66fa80480800000000000000
+      internalID: -8932697004003432870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: adrian_awkward_4
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 1016
+        width: 15
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 287a43d02bf1e99e0800000000000000
+      internalID: -1612816766965864574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: adrian_awkward_5
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 1006
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 270fed71ab6b0edb0800000000000000
+      internalID: -4764607495377325966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: adrian_awkward_6
+      rect:
+        serializedVersion: 2
+        x: 722
+        y: 992
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f55db26321f6c6880800000000000000
+      internalID: -8616389863057664673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: adrian_awkward_7
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 967
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c5babae183683630800000000000000
+      internalID: 3906982086383941058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: adrian_awkward_8
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 949
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebc9d37e6084213c0800000000000000
+      internalID: -4390367492246233922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: adrian_awkward_9
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 942
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56c4acfde4608fd20800000000000000
+      internalID: 3312404461762792549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: adrian_awkward_10
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 0
+        width: 73
+        height: 192
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7569da4ed21ebec70800000000000000
+      internalID: 9001535867456427607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: adrian_awkward_11
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 189
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b44f88b021dae4c90800000000000000
+      internalID: -7183614062594821045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: adrian_awkward_12
+      rect:
+        serializedVersion: 2
+        x: 743
+        y: 187
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa55496438e54e3b0800000000000000
+      internalID: -5484154528312568406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: adrian_awkward_13
+      rect:
+        serializedVersion: 2
+        x: 757
+        y: 188
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6a6312a99c698980800000000000000
+      internalID: -8536172211599086997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      adrian_awkward_0: 5989967159540753778
+      adrian_awkward_1: 7646270227526098857
+      adrian_awkward_10: 9001535867456427607
+      adrian_awkward_11: -7183614062594821045
+      adrian_awkward_12: -5484154528312568406
+      adrian_awkward_13: -8536172211599086997
+      adrian_awkward_2: 7952434393373857197
+      adrian_awkward_3: -8932697004003432870
+      adrian_awkward_4: -1612816766965864574
+      adrian_awkward_5: -4764607495377325966
+      adrian_awkward_6: -8616389863057664673
+      adrian_awkward_7: 3906982086383941058
+      adrian_awkward_8: -4390367492246233922
+      adrian_awkward_9: 3312404461762792549
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
