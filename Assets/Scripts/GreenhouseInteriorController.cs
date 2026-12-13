@@ -110,6 +110,8 @@ public class GreenhouseInteriorController : MonoBehaviour
     private Coroutine typingCoroutine;
     private Coroutine flinchCoroutine;
     private Coroutine uiFadeCoroutine;
+    private Coroutine adrianFadeCoroutine;
+    private Coroutine adrianPopCoroutine;
     private Vector2 adrianBasePos;
     private SceneBagMenu bagMenu;
     private DialogueChoiceUI choiceUI;
@@ -688,12 +690,26 @@ public class GreenhouseInteriorController : MonoBehaviour
         }
         if (adrianSpriteImage != null && adrianSpriteImage.gameObject.activeSelf)
         {
+            if (adrianPopCoroutine != null)
+            {
+                StopCoroutine(adrianPopCoroutine);
+                adrianPopCoroutine = null;
+            }
             adrianSpriteImage.color = step.adrianTalking
                 ? Color.white
                 : new Color(0.64f, 0.66f, 0.72f, 1f);
-            adrianSpriteImage.rectTransform.localScale = step.adrianTalking
-                ? new Vector3(1.025f, 1.025f, 1f)
-                : Vector3.one;
+            if (!step.flinch)
+            {
+                adrianSpriteImage.rectTransform.anchoredPosition = adrianBasePos;
+                if (step.adrianTalking)
+                {
+                    adrianPopCoroutine = StartCoroutine(PlayAdrianSpeakPopRoutine());
+                }
+                else
+                {
+                    adrianSpriteImage.rectTransform.localScale = Vector3.one;
+                }
+            }
         }
         if (step.flinch && adrianSpriteImage != null && adrianSpriteImage.gameObject.activeInHierarchy)
         {
@@ -708,14 +724,12 @@ public class GreenhouseInteriorController : MonoBehaviour
             if (wasHidden)
             {
                 if (uiFadeCoroutine != null) StopCoroutine(uiFadeCoroutine);
-                uiFadeCoroutine = StartCoroutine(FadeInSimultaneousRoutine());
+                uiFadeCoroutine = StartCoroutine(FadeInBoxRoutine());
             }
             else
             {
                 CanvasGroup bcg = dialoguePanel.GetComponent<CanvasGroup>();
                 if (bcg != null) bcg.alpha = 1f;
-                CanvasGroup scg = adrianSpriteImage != null ? adrianSpriteImage.GetComponent<CanvasGroup>() : null;
-                if (scg != null) scg.alpha = 1f;
             }
         }
 
@@ -739,28 +753,22 @@ public class GreenhouseInteriorController : MonoBehaviour
         typingCoroutine = StartCoroutine(TypeRoutine(step.text));
     }
 
-    private IEnumerator FadeInSimultaneousRoutine()
+    private IEnumerator FadeInBoxRoutine()
     {
         CanvasGroup boxCg = dialoguePanel != null ? dialoguePanel.GetComponent<CanvasGroup>() : null;
         if (boxCg == null && dialoguePanel != null) boxCg = dialoguePanel.AddComponent<CanvasGroup>();
-        CanvasGroup sprCg = (adrianSpriteImage != null && adrianSpriteImage.gameObject.activeSelf) ? adrianSpriteImage.GetComponent<CanvasGroup>() : null;
-        if (sprCg == null && adrianSpriteImage != null && adrianSpriteImage.gameObject.activeSelf) sprCg = adrianSpriteImage.gameObject.AddComponent<CanvasGroup>();
-
         if (boxCg != null) boxCg.alpha = 0f;
-        if (sprCg != null) sprCg.alpha = 0f;
 
         float elapsed = 0f;
-        float dur = 0.24f;
+        float dur = 0.22f;
         while (elapsed < dur)
         {
             elapsed += Time.unscaledDeltaTime;
             float a = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / dur));
             if (boxCg != null) boxCg.alpha = a;
-            if (sprCg != null) sprCg.alpha = a;
             yield return null;
         }
         if (boxCg != null) boxCg.alpha = 1f;
-        if (sprCg != null) sprCg.alpha = 1f;
         uiFadeCoroutine = null;
     }
 
@@ -768,12 +776,28 @@ public class GreenhouseInteriorController : MonoBehaviour
     {
         if (adrianSpriteImage == null || expr == AdrianExpr.Keep) return;
 
+        if (adrianFadeCoroutine != null)
+        {
+            StopCoroutine(adrianFadeCoroutine);
+            adrianFadeCoroutine = null;
+        }
+
+        CanvasGroup cg = adrianSpriteImage.GetComponent<CanvasGroup>();
+        if (cg == null) cg = adrianSpriteImage.gameObject.AddComponent<CanvasGroup>();
+
         if (expr == AdrianExpr.Hidden)
         {
-            adrianSpriteImage.gameObject.SetActive(false);
+            if (!adrianSpriteImage.gameObject.activeInHierarchy || cg.alpha <= 0.01f)
+            {
+                cg.alpha = 0f;
+                adrianSpriteImage.gameObject.SetActive(false);
+                return;
+            }
+            adrianFadeCoroutine = StartCoroutine(FadeAdrianRoutine(cg, 0f, 0.20f, deactivateOnZero: true));
             return;
         }
 
+        bool wasActive = adrianSpriteImage.gameObject.activeSelf;
         Sprite target = adrianNeutralSprite;
         switch (expr)
         {
@@ -787,6 +811,70 @@ public class GreenhouseInteriorController : MonoBehaviour
         adrianSpriteImage.preserveAspect = true;
         adrianSpriteImage.color = Color.white;
         adrianSpriteImage.gameObject.SetActive(true);
+
+        if (!wasActive || cg.alpha < 0.05f)
+        {
+            cg.alpha = 0f;
+            adrianFadeCoroutine = StartCoroutine(FadeAdrianRoutine(cg, 1f, 0.22f, deactivateOnZero: false));
+        }
+        else if (cg.alpha < 0.99f)
+        {
+            adrianFadeCoroutine = StartCoroutine(FadeAdrianRoutine(cg, 1f, 0.16f, deactivateOnZero: false));
+        }
+    }
+
+    private IEnumerator FadeAdrianRoutine(CanvasGroup cg, float targetAlpha, float duration, bool deactivateOnZero)
+    {
+        float startAlpha = cg.alpha;
+        float elapsed = 0f;
+        while (elapsed < duration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float s = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / duration));
+            cg.alpha = Mathf.Lerp(startAlpha, targetAlpha, s);
+            yield return null;
+        }
+        cg.alpha = targetAlpha;
+        if (deactivateOnZero && targetAlpha <= 0.01f && adrianSpriteImage != null)
+        {
+            adrianSpriteImage.gameObject.SetActive(false);
+        }
+        adrianFadeCoroutine = null;
+    }
+
+    private IEnumerator PlayAdrianSpeakPopRoutine()
+    {
+        if (adrianSpriteImage == null) yield break;
+        RectTransform rt = adrianSpriteImage.rectTransform;
+        float dur = 0.18f;
+        float upPhase = 0.40f;
+        float elapsed = 0f;
+        Vector3 startScale = new Vector3(0.97f, 0.97f, 1f);
+        Vector3 peakScale = new Vector3(1.068f, 1.068f, 1f);
+        Vector3 endScale = new Vector3(1.025f, 1.025f, 1f);
+
+        while (elapsed < dur)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / dur);
+            if (t < upPhase)
+            {
+                float s = Mathf.SmoothStep(0f, 1f, t / upPhase);
+                rt.localScale = Vector3.Lerp(startScale, peakScale, s);
+                rt.anchoredPosition = adrianBasePos + new Vector2(0f, Mathf.Lerp(0f, 9f, s));
+            }
+            else
+            {
+                float s = Mathf.SmoothStep(0f, 1f, (t - upPhase) / (1f - upPhase));
+                rt.localScale = Vector3.Lerp(peakScale, endScale, s);
+                rt.anchoredPosition = adrianBasePos + new Vector2(0f, Mathf.Lerp(9f, 0f, s));
+            }
+            yield return null;
+        }
+
+        rt.localScale = endScale;
+        rt.anchoredPosition = adrianBasePos;
+        adrianPopCoroutine = null;
     }
 
     private IEnumerator PlayAdrianFlinchRoutine()

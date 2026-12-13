@@ -13,7 +13,7 @@ using TMPro;
 public static class ClassroomSceneBuilder
 {
     private const string SCENE_PATH = "Assets/Scenes/ClassroomScene.unity";
-    private const string BUILD_KEY = "ClassroomScene_Built_V5";
+    private const string BUILD_KEY = "ClassroomScene_Built_V7";
 
     static ClassroomSceneBuilder()
     {
@@ -79,7 +79,7 @@ public static class ClassroomSceneBuilder
         scaler.matchWidthOrHeight = 0.5f;
 
         Sprite bgSprite = LoadSprite("bg_classroom_morning");
-        Sprite sheetSprite = LoadSprite("item_lantern_sheet");
+        Sprite sheetSprite = LoadSprite("prop_lantern_sheet_flat");
         Sprite flowerSprite = LoadSprite("item_pressed_flower");
         Sprite hanaDeskSprite = LoadSprite("hana_at_desk");
         Sprite deskFgSprite = LoadSprite("student_desk_foreground");
@@ -101,12 +101,12 @@ public static class ClassroomSceneBuilder
         bgImg.sprite = bgSprite;
         bgImg.color = Color.white;
 
-        // Hana sitting on chair behind the circled student desk during Free Look + seamless student desk foreground occlusion
+        // Hana sitting on the front student desk edge during Free Look (full body, unobstructed by desk foreground)
         GameObject hanaObj = new GameObject("HanaHotspot", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
         hanaObj.transform.SetParent(canvasObj.transform, false);
         RectTransform hanaRt = hanaObj.GetComponent<RectTransform>();
-        hanaRt.anchorMin = new Vector2(0.4241f, 0.4550f);
-        hanaRt.anchorMax = new Vector2(0.4740f, 0.6032f);
+        hanaRt.anchorMin = new Vector2(0.3988f, 0.3624f);
+        hanaRt.anchorMax = new Vector2(0.4680f, 0.6429f);
         hanaRt.offsetMin = Vector2.zero;
         hanaRt.offsetMax = Vector2.zero;
         Image hanaHl = hanaObj.GetComponent<Image>();
@@ -129,6 +129,7 @@ public static class ClassroomSceneBuilder
         deskFgImg.preserveAspect = false;
         deskFgImg.color = Color.white;
         deskFgImg.raycastTarget = false;
+        deskFgObj.SetActive(false);
 
         // Character Portrait Slots (Center when 1 speaker, Left+Right when 2; anchored 0.13..0.95 behind solid DialogueBox 0.04..0.29)
         Image centerImg = CreatePortraitSlot(canvasObj.transform, "CenterPortrait", new Vector2(0.31f, 0.13f), new Vector2(0.69f, 0.95f));
@@ -141,8 +142,8 @@ public static class ClassroomSceneBuilder
         Stretch(advObj.GetComponent<RectTransform>());
         advObj.GetComponent<Image>().color = new Color(0, 0, 0, 0);
 
-        // Classroom Item Gate Hotspots (Lantern Sheet on Desk #1 left corner beside Hana)
-        Button sheetBtn = CreatePropHotspot(canvasObj.transform, "SignUpSheetHotspot", sheetSprite, new Vector2(0.405f, 0.472f), new Vector2(0.431f, 0.506f), new Color(1f, 0.98f, 0.94f, 0.95f), -15f, out Image sheetGlow, haloSprite, new Color(1f, 0.85f, 0.30f, 0.85f));
+        // Classroom Item Gate Hotspots (Lantern Sheet lying flat on the teacher's table)
+        Button sheetBtn = CreatePropHotspot(canvasObj.transform, "SignUpSheetHotspot", sheetSprite, new Vector2(0.2314f, 0.4765f), new Vector2(0.2716f, 0.5002f), Color.white, 0f, out Image sheetGlow, haloSprite, new Color(1f, 0.85f, 0.30f, 0.85f));
         Button flowerBtn = CreatePropHotspot(canvasObj.transform, "PressedFlowerHotspot", flowerSprite, new Vector2(0.595f, 0.270f), new Vector2(0.645f, 0.328f), new Color(0.92f, 0.96f, 1f, 0.94f), -12f, out Image flowerGlow, haloSprite, new Color(0.75f, 0.88f, 1f, 0.65f));
         Button doorBtn = CreateRegionHotspot(canvasObj.transform, "ClassroomDoorHotspot", new Vector2(0.030f, 0.140f), new Vector2(0.140f, 0.800f), out Image doorHl);
 

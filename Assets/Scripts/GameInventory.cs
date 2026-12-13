@@ -30,7 +30,7 @@ public static class GameInventory
         }
         if (itemName == "Lantern Committee Sheet")
         {
-            return "It sits on Hana's desk with two names missing. Use it on Hana to sign.";
+            return "It lies on the teacher's table with two names missing. Use it on Hana to sign.";
         }
         if (itemName == "Pressed Blue Flower")
         {

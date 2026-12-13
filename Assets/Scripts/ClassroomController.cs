@@ -159,6 +159,10 @@ public class ClassroomController : MonoBehaviour
     private Coroutine typingCoroutine;
     private Coroutine inspectFadeCoroutine;
     private Coroutine uiFadeCoroutine;
+    private readonly Dictionary<Image, Coroutine> portraitFadeCoroutines = new Dictionary<Image, Coroutine>();
+    private readonly Dictionary<Image, Coroutine> portraitPopCoroutines = new Dictionary<Image, Coroutine>();
+    private readonly Dictionary<Image, Vector2> portraitBasePositions = new Dictionary<Image, Vector2>();
+    private readonly Dictionary<Image, string> portraitCharacters = new Dictionary<Image, string>();
     private SceneBagMenu bagMenu;
     private DialogueChoiceUI choiceUI;
 
@@ -216,7 +220,10 @@ public class ClassroomController : MonoBehaviour
         if (choiceUI == null) choiceUI = gameObject.AddComponent<DialogueChoiceUI>();
         choiceUI.Initialize(audioSource, clickClip, hoverClip);
 
-        ApplyStage(StageLayout.None, null, false, null, false, null, false);
+        CaptureBasePosition(centerPortraitImage);
+        CaptureBasePosition(leftPortraitImage);
+        CaptureBasePosition(rightPortraitImage);
+        ApplyStage(StageLayout.None, null, false, null, false, null, false, instant: true);
         EnsureMorningBGM();
 
         if (dialoguePanel != null) dialoguePanel.SetActive(false);
@@ -445,7 +452,10 @@ public class ClassroomController : MonoBehaviour
     {
         currentPhase = FlowPhase.FreeLook;
         currentInspectTarget = InspectTarget.None;
-        ApplyStage(StageLayout.None, null, false, null, false, null, false);
+        CaptureBasePosition(centerPortraitImage);
+        CaptureBasePosition(leftPortraitImage);
+        CaptureBasePosition(rightPortraitImage);
+        ApplyStage(StageLayout.None, null, false, null, false, null, false, instant: true);
         if (dialoguePanel != null) dialoguePanel.SetActive(false);
         if (nextButton != null) nextButton.gameObject.SetActive(false);
         SetHotspotsActive(true);
@@ -460,7 +470,7 @@ public class ClassroomController : MonoBehaviour
     private void SetHotspotsActive(bool active)
     {
         if (signUpSheetHotspotButton != null) signUpSheetHotspotButton.gameObject.SetActive(active && !SheetTaken);
-        if (hanaHotspotButton != null) hanaHotspotButton.gameObject.SetActive(active);
+        if (hanaHotspotButton != null) hanaHotspotButton.gameObject.SetActive(active && !SheetSigned);
         if (pressedFlowerHotspotButton != null) pressedFlowerHotspotButton.gameObject.SetActive(active && !PressedFlowerTaken);
         if (doorHotspotButton != null) doorHotspotButton.gameObject.SetActive(active);
         if (!active) SetTabHighlights(false);
@@ -613,7 +623,7 @@ public class ClassroomController : MonoBehaviour
         if (currentPhase != FlowPhase.FreeLook || SheetTaken || isFading || isTransitioning) return;
         currentInspectTarget = InspectTarget.SignUpSheet;
         ConfigureInspectBar(showTakeDismiss: true, showOpenBag: false);
-        ShowInspectLine(GetSprite("item_lantern_sheet"), "Lantern Committee Sheet. It sits on Hana's desk with two names missing.");
+        ShowInspectLine(GetSprite("item_lantern_sheet"), "Lantern Committee Sheet. It lies on the teacher's table with two names missing.");
     }
 
     public void OnPressedFlowerClicked()
@@ -626,15 +636,15 @@ public class ClassroomController : MonoBehaviour
 
     public void OnHanaClicked()
     {
-        if (currentPhase != FlowPhase.FreeLook || isFading || isTransitioning) return;
+        if (currentPhase != FlowPhase.FreeLook || SheetSigned || isFading || isTransitioning) return;
         currentInspectTarget = InspectTarget.Hana;
         bool canOpenBag = !SheetSigned && SheetTaken;
         ConfigureInspectBar(showTakeDismiss: false, showOpenBag: canOpenBag);
         string msg = SheetSigned
             ? "Signed up for the lantern committee. Everything here is ready."
             : (SheetTaken
-                ? "Hana looks up from her desk. \"Did you grab the sign-up sheet? Pass it over and I'll log both names.\""
-                : "Hana is sitting at her desk organizing clipboards. The Lantern Committee Sheet still needs two signatures.");
+                ? "Hana looks up from the desk edge. \"Did you grab the sign-up sheet? Pass it over and I'll log both names.\""
+                : "Hana is sitting on her desk. The Lantern Committee Sheet still needs two signatures.");
         ShowInspectWithCharacter(SheetSigned ? "hana_talking" : "hana_neutral", "HANA", msg);
     }
 
@@ -666,7 +676,7 @@ public class ClassroomController : MonoBehaviour
             {
                 objectiveBodyText.text = "Use the Lantern Committee Sheet on Hana (drag from your bag or click Hana -> Open Bag).";
             }
-            CloseInspectModal();
+            CloseInspectModal(true);
         }
         else if (currentInspectTarget == InspectTarget.PressedFlower && !PressedFlowerTaken)
         {
@@ -674,14 +684,14 @@ public class ClassroomController : MonoBehaviour
             GameInventory.AddItem("Pressed Blue Flower");
             if (bagMenu != null) bagMenu.RefreshBagUI();
             if (pressedFlowerHotspotButton != null) pressedFlowerHotspotButton.gameObject.SetActive(false);
-            CloseInspectModal();
+            CloseInspectModal(true);
         }
     }
 
     private void OnDismissInspectItemClicked()
     {
         if (clickClip != null && audioSource != null) audioSource.PlayOneShot(clickClip, SettingsMenu.GlobalSoundVolume);
-        CloseInspectModal();
+        CloseInspectModal(true);
     }
 
     private void OnOpenBagForTargetClicked()
@@ -710,7 +720,7 @@ public class ClassroomController : MonoBehaviour
 
     private void HandleBagDragHover(bool isDragging, string itemName, Vector2 screenPos)
     {
-        bool overHana = isDragging && IsScreenPointOverHotspot(hanaHotspotButton, screenPos, 28f);
+        bool overHana = !SheetSigned && isDragging && IsScreenPointOverHotspot(hanaHotspotButton, screenPos, 28f);
         if (hanaTabHighlight != null)
         {
             hanaTabHighlight.transform.localScale = overHana ? new Vector3(1.06f, 1.06f, 1f) : Vector3.one;
@@ -720,9 +730,9 @@ public class ClassroomController : MonoBehaviour
 
     private bool HandleBagItemDroppedOnScreen(string itemName, Vector2 screenPos, out string feedbackMessage)
     {
-        if (IsScreenPointOverHotspot(hanaHotspotButton, screenPos, 28f))
+        if (!SheetSigned && IsScreenPointOverHotspot(hanaHotspotButton, screenPos, 28f))
         {
-            if (!SheetSigned && itemName == "Lantern Committee Sheet")
+            if (itemName == "Lantern Committee Sheet")
             {
                 CompleteSheetGate();
                 feedbackMessage = "";
@@ -740,6 +750,7 @@ public class ClassroomController : MonoBehaviour
         SheetSigned = true;
         GameInventory.RemoveItem("Lantern Committee Sheet");
         if (bagMenu != null) bagMenu.RefreshBagUI();
+        if (hanaHotspotButton != null) hanaHotspotButton.gameObject.SetActive(false);
 
         if (inspectActionBar != null) inspectActionBar.SetActive(false);
         if (objectiveTrackerText != null)
@@ -836,7 +847,10 @@ public class ClassroomController : MonoBehaviour
         if (clickClip != null && audioSource != null) audioSource.PlayOneShot(clickClip, SettingsMenu.GlobalSoundVolume);
         currentPhase = FlowPhase.Inspecting;
         SetHotspotsActive(false);
-        ApplyStage(StageLayout.None, null, false, null, false, null, false);
+        CaptureBasePosition(centerPortraitImage);
+        CaptureBasePosition(leftPortraitImage);
+        CaptureBasePosition(rightPortraitImage);
+        ApplyStage(StageLayout.None, null, false, null, false, null, false, instant: true);
 
         if (inspectModalImage != null && modalSprite != null)
         {
@@ -869,14 +883,20 @@ public class ClassroomController : MonoBehaviour
 
     public void CloseInspectModal()
     {
+        CloseInspectModal(false);
+    }
+
+    public void CloseInspectModal(bool forceClose)
+    {
         if (currentPhase != FlowPhase.Inspecting) return;
-        if (bagMenu != null && bagMenu.IsOpen) return;
+        if (!forceClose && bagMenu != null && bagMenu.IsOpen) return;
         if (isTyping)
         {
             if (typingCoroutine != null) StopCoroutine(typingCoroutine);
             dialogueText.text = activeLine;
             isTyping = false;
-            return;
+            typingCoroutine = null;
+            if (!forceClose) return;
         }
         if (clickClip != null && audioSource != null) audioSource.PlayOneShot(clickClip, SettingsMenu.GlobalSoundVolume);
         if (inspectActionBar != null) inspectActionBar.SetActive(false);
@@ -894,27 +914,160 @@ public class ClassroomController : MonoBehaviour
         StageLayout layout,
         string centerSprite = null, bool centerSpeaking = false,
         string leftSprite = null, bool leftSpeaking = false,
-        string rightSprite = null, bool rightSpeaking = false)
+        string rightSprite = null, bool rightSpeaking = false,
+        bool instant = false)
     {
-        SetPortrait(centerPortraitImage, layout == StageLayout.SingleCenter ? centerSprite : null, centerSpeaking);
-        SetPortrait(leftPortraitImage, layout == StageLayout.TwoLeftRight ? leftSprite : null, leftSpeaking);
-        SetPortrait(rightPortraitImage, layout == StageLayout.TwoLeftRight ? rightSprite : null, rightSpeaking);
+        SetPortrait(centerPortraitImage, layout == StageLayout.SingleCenter ? centerSprite : null, centerSpeaking, instant);
+        SetPortrait(leftPortraitImage, layout == StageLayout.TwoLeftRight ? leftSprite : null, leftSpeaking, instant);
+        SetPortrait(rightPortraitImage, layout == StageLayout.TwoLeftRight ? rightSprite : null, rightSpeaking, instant);
     }
 
-    private void SetPortrait(Image img, string spriteName, bool isSpeaking)
+    private static string GetCharacterKey(string spriteName)
+    {
+        if (string.IsNullOrEmpty(spriteName)) return "";
+        int lastUnderscore = spriteName.LastIndexOf('_');
+        return lastUnderscore > 0 ? spriteName.Substring(0, lastUnderscore) : spriteName;
+    }
+
+    private void SetPortrait(Image img, string spriteName, bool isSpeaking, bool instant)
     {
         if (img == null) return;
+
+        if (portraitFadeCoroutines.TryGetValue(img, out Coroutine running) && running != null)
+        {
+            StopCoroutine(running);
+            portraitFadeCoroutines[img] = null;
+        }
+        if (portraitPopCoroutines.TryGetValue(img, out Coroutine runningPop) && runningPop != null)
+        {
+            StopCoroutine(runningPop);
+            portraitPopCoroutines[img] = null;
+        }
+        Vector2 basePos = CaptureBasePosition(img);
+
         if (string.IsNullOrEmpty(spriteName))
         {
-            img.gameObject.SetActive(false);
+            portraitCharacters[img] = "";
+            img.rectTransform.anchoredPosition = basePos;
+            if (instant || !img.gameObject.activeInHierarchy)
+            {
+                SetCgAlpha(img.gameObject, 0f);
+                img.gameObject.SetActive(false);
+                return;
+            }
+            CanvasGroup cgOut = EnsureCg(img.gameObject);
+            if (cgOut.alpha <= 0.01f)
+            {
+                cgOut.alpha = 0f;
+                img.gameObject.SetActive(false);
+                return;
+            }
+            portraitFadeCoroutines[img] = StartCoroutine(FadePortraitRoutine(img, 0f, 0.20f, deactivateOnZero: true));
             return;
         }
+
+        bool wasActive = img.gameObject.activeSelf;
+        string prevKey = portraitCharacters.TryGetValue(img, out string k) ? k : "";
+        string nextKey = GetCharacterKey(spriteName);
+        CanvasGroup cg = EnsureCg(img.gameObject);
+        bool enteringOrChanged = !wasActive || cg.alpha < 0.05f || (!string.IsNullOrEmpty(prevKey) && prevKey != nextKey);
+
         Sprite sp = GetSprite(spriteName);
         if (sp != null) img.sprite = sp;
         img.preserveAspect = true;
         img.color = isSpeaking ? Color.white : new Color(0.58f, 0.60f, 0.68f, 1f);
+        img.rectTransform.anchoredPosition = basePos;
         img.rectTransform.localScale = isSpeaking ? new Vector3(1.028f, 1.028f, 1f) : new Vector3(0.985f, 0.985f, 1f);
+        portraitCharacters[img] = nextKey;
         img.gameObject.SetActive(true);
+
+        if (instant)
+        {
+            cg.alpha = 1f;
+            return;
+        }
+
+        if (isSpeaking)
+        {
+            portraitPopCoroutines[img] = StartCoroutine(PlaySpeakPopRoutine(img, basePos));
+        }
+
+        if (enteringOrChanged)
+        {
+            cg.alpha = 0f;
+            portraitFadeCoroutines[img] = StartCoroutine(FadePortraitRoutine(img, 1f, 0.22f, deactivateOnZero: false));
+        }
+        else if (cg.alpha < 0.99f)
+        {
+            portraitFadeCoroutines[img] = StartCoroutine(FadePortraitRoutine(img, 1f, 0.16f, deactivateOnZero: false));
+        }
+    }
+
+    private Vector2 CaptureBasePosition(Image img)
+    {
+        if (img == null) return Vector2.zero;
+        if (!portraitBasePositions.TryGetValue(img, out Vector2 pos))
+        {
+            pos = img.rectTransform.anchoredPosition;
+            portraitBasePositions[img] = pos;
+        }
+        return pos;
+    }
+
+    private IEnumerator PlaySpeakPopRoutine(Image img, Vector2 basePos)
+    {
+        if (img == null) yield break;
+        RectTransform rt = img.rectTransform;
+        float dur = 0.18f;
+        float upPhase = 0.40f;
+        float elapsed = 0f;
+        Vector3 startScale = new Vector3(0.97f, 0.97f, 1f);
+        Vector3 peakScale = new Vector3(1.072f, 1.072f, 1f);
+        Vector3 endScale = new Vector3(1.028f, 1.028f, 1f);
+
+        while (elapsed < dur)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / dur);
+            if (t < upPhase)
+            {
+                float s = Mathf.SmoothStep(0f, 1f, t / upPhase);
+                rt.localScale = Vector3.Lerp(startScale, peakScale, s);
+                rt.anchoredPosition = basePos + new Vector2(0f, Mathf.Lerp(0f, 9f, s));
+            }
+            else
+            {
+                float s = Mathf.SmoothStep(0f, 1f, (t - upPhase) / (1f - upPhase));
+                rt.localScale = Vector3.Lerp(peakScale, endScale, s);
+                rt.anchoredPosition = basePos + new Vector2(0f, Mathf.Lerp(9f, 0f, s));
+            }
+            yield return null;
+        }
+
+        rt.localScale = endScale;
+        rt.anchoredPosition = basePos;
+        portraitPopCoroutines[img] = null;
+    }
+
+    private IEnumerator FadePortraitRoutine(Image img, float targetAlpha, float duration, bool deactivateOnZero)
+    {
+        if (img == null) yield break;
+        CanvasGroup cg = EnsureCg(img.gameObject);
+        float startAlpha = cg.alpha;
+        float elapsed = 0f;
+        while (elapsed < duration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float s = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / duration));
+            cg.alpha = Mathf.Lerp(startAlpha, targetAlpha, s);
+            yield return null;
+        }
+        cg.alpha = targetAlpha;
+        if (deactivateOnZero && targetAlpha <= 0.01f)
+        {
+            img.gameObject.SetActive(false);
+        }
+        portraitFadeCoroutines[img] = null;
     }
 
     private void ShowDialogueLine(string rawSpeaker, string line)
@@ -924,7 +1077,7 @@ public class ClassroomController : MonoBehaviour
         if (boxOpening)
         {
             if (uiFadeCoroutine != null) StopCoroutine(uiFadeCoroutine);
-            uiFadeCoroutine = StartCoroutine(FadeInBoxAndPortraitsSimultaneouslyRoutine());
+            uiFadeCoroutine = StartCoroutine(FadeInBoxRoutine());
         }
         else
         {
@@ -934,9 +1087,6 @@ public class ClassroomController : MonoBehaviour
                 uiFadeCoroutine = null;
             }
             SetCgAlpha(dialoguePanel, 1f);
-            SetCgAlpha(centerPortraitImage != null ? centerPortraitImage.gameObject : null, 1f);
-            SetCgAlpha(leftPortraitImage != null ? leftPortraitImage.gameObject : null, 1f);
-            SetCgAlpha(rightPortraitImage != null ? rightPortraitImage.gameObject : null, 1f);
         }
 
         string sp = rawSpeaker;
@@ -958,34 +1108,21 @@ public class ClassroomController : MonoBehaviour
         typingCoroutine = StartCoroutine(TypeRoutine(line));
     }
 
-    private IEnumerator FadeInBoxAndPortraitsSimultaneouslyRoutine()
+    private IEnumerator FadeInBoxRoutine()
     {
         CanvasGroup boxCg = EnsureCg(dialoguePanel);
-        CanvasGroup cCg = (centerPortraitImage != null && centerPortraitImage.gameObject.activeSelf) ? EnsureCg(centerPortraitImage.gameObject) : null;
-        CanvasGroup lCg = (leftPortraitImage != null && leftPortraitImage.gameObject.activeSelf) ? EnsureCg(leftPortraitImage.gameObject) : null;
-        CanvasGroup rCg = (rightPortraitImage != null && rightPortraitImage.gameObject.activeSelf) ? EnsureCg(rightPortraitImage.gameObject) : null;
-
         if (boxCg != null) boxCg.alpha = 0f;
-        if (cCg != null) cCg.alpha = 0f;
-        if (lCg != null) lCg.alpha = 0f;
-        if (rCg != null) rCg.alpha = 0f;
 
         float elapsed = 0f;
-        float dur = 0.24f;
+        float dur = 0.22f;
         while (elapsed < dur)
         {
             elapsed += Time.unscaledDeltaTime;
             float a = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / dur));
             if (boxCg != null) boxCg.alpha = a;
-            if (cCg != null) cCg.alpha = a;
-            if (lCg != null) lCg.alpha = a;
-            if (rCg != null) rCg.alpha = a;
             yield return null;
         }
         if (boxCg != null) boxCg.alpha = 1f;
-        if (cCg != null) cCg.alpha = 1f;
-        if (lCg != null) lCg.alpha = 1f;
-        if (rCg != null) rCg.alpha = 1f;
         uiFadeCoroutine = null;
     }
 
@@ -1050,6 +1187,9 @@ public class ClassroomController : MonoBehaviour
         if (existing != null)
         {
             inspectActionBar = existing.gameObject;
+            if (takeActionButton == null) takeActionButton = existing.Find("TakeButton")?.GetComponent<Button>();
+            if (dismissActionButton == null) dismissActionButton = existing.Find("DismissButton")?.GetComponent<Button>();
+            if (openBagActionButton == null) openBagActionButton = existing.Find("OpenBagButton")?.GetComponent<Button>();
             return;
         }
 
@@ -1104,6 +1244,12 @@ public class ClassroomController : MonoBehaviour
 
         Button btn = bObj.GetComponent<Button>();
         btn.navigation = new Navigation { mode = Navigation.Mode.None };
+        ColorBlock cb = btn.colors;
+        cb.normalColor = Color.white;
+        cb.highlightedColor = new Color(1.18f, 1.18f, 1.24f, 1f);
+        cb.pressedColor = new Color(0.82f, 0.84f, 0.88f, 1f);
+        btn.colors = cb;
+        btn.onClick.RemoveAllListeners();
         btn.onClick.AddListener(onClick);
         return btn;
     }
@@ -1117,9 +1263,15 @@ public class ClassroomController : MonoBehaviour
         if (inspectActionBar != null)
         {
             inspectActionBar.SetActive(showTakeDismiss || showOpenBag);
-            inspectActionBar.transform.SetAsLastSibling();
-            Transform fadeTf = transform.Find("BlackFadeOverlay");
-            if (fadeTf != null) fadeTf.SetAsLastSibling();
+            Transform dialogTf = dialoguePanel != null ? dialoguePanel.transform : transform.Find("DialogueBox");
+            if (dialogTf != null)
+            {
+                inspectActionBar.transform.SetSiblingIndex(dialogTf.GetSiblingIndex() + 1);
+            }
+            else
+            {
+                inspectActionBar.transform.SetAsLastSibling();
+            }
         }
     }
 
@@ -1164,7 +1316,7 @@ public class ClassroomController : MonoBehaviour
         objectivePromptCg.blocksRaycasts = false;
 
         objectiveTitleText = CreatePromptText(boxObj.transform, "TitleText", "ITEM GATE: Lantern Sheet", new Vector2(0.158f, 0.650f), new Vector2(0.600f, 0.760f), font, 17, new Color(1f, 0.94f, 0.76f, 1f));
-        objectiveBodyText = CreatePromptText(boxObj.transform, "BodyText", "Take the Lantern Committee Sheet from Hana's desk, then use it on Hana. Hold Tab to highlight.", new Vector2(0.075f, 0.365f), new Vector2(0.895f, 0.605f), font, 17, Color.white);
+        objectiveBodyText = CreatePromptText(boxObj.transform, "BodyText", "Take the Lantern Committee Sheet from the teacher's table, then use it on Hana. Hold Tab to highlight.", new Vector2(0.075f, 0.365f), new Vector2(0.895f, 0.605f), font, 17, Color.white);
         CreatePromptText(boxObj.transform, "RequiredLabel", "Required", new Vector2(0.610f, 0.242f), new Vector2(0.762f, 0.352f), font, 16, new Color(0.38f, 0.16f, 0.20f, 1f), TextAlignmentOptions.Center);
         objectiveTrackerText = CreatePromptText(boxObj.transform, "TrackerText", "0/1", new Vector2(0.768f, 0.252f), new Vector2(0.855f, 0.332f), font, 15, Color.white, TextAlignmentOptions.Center);
 
