@@ -44,6 +44,18 @@ public static class GameInventory
                 ? "Doors 3:00, Lantern walk 4:30, Speech 5:00. (4:30 line highlighted in your Notebook.)"
                 : "Doors 3:00, Lantern walk 4:30, Speech 5:00.";
         }
+        if (itemName == "Document Corner")
+        {
+            return "A torn corner of printed paper with a signature line and the letters \"...ncil\".";
+        }
+        if (itemName == "Rooftop Key")
+        {
+            return "A heavy brass key tagged ROOFTOP, kept on the hook behind Oliver's desk.";
+        }
+        if (itemName == "Overdue Ledger Slip")
+        {
+            return "It names a bound school ledger, three years old, never returned.";
+        }
         return "";
     }
 
@@ -64,6 +76,18 @@ public static class GameInventory
         if (itemName == "Festival Schedule Card")
         {
             return "item_schedule_card";
+        }
+        if (itemName == "Document Corner")
+        {
+            return "item_document_corner";
+        }
+        if (itemName == "Rooftop Key")
+        {
+            return "item_rooftop_key";
+        }
+        if (itemName == "Overdue Ledger Slip")
+        {
+            return "item_overdue_ledger_slip";
         }
         return "blue_flower_item";
     }

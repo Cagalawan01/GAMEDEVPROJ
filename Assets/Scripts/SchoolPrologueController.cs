@@ -127,6 +127,8 @@ public class SchoolPrologueController : MonoBehaviour
         GreenhouseInteriorController.ResetChapter1Flags();
         ClassroomController.ResetState();
         FestivalCourtyardController.ResetScene2Flags();
+        BehindGymController.ResetScene3Flags();
+        LibraryRooftopController.ResetScene4Flags();
         CleanupUnwantedElements();
         EnsureSceneSprites();
         EnsureMemorialPosterUI();

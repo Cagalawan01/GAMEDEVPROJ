@@ -11,6 +11,8 @@ public class InteractableItemHighlight : MonoBehaviour, IPointerEnterHandler, IP
     [SerializeField] private SchoolPrologueController controller;
     [SerializeField] private GreenhouseController greenhouseController;
     [SerializeField] private ClassroomController classroomController;
+    [SerializeField] private BehindGymController behindGymController;
+    [SerializeField] private LibraryRooftopController libraryRooftopController;
     [SerializeField] [Range(0.2f, 1f)] private float highlightIntensity = 0.55f;
 
     private Coroutine fadeRoutine;
@@ -64,6 +66,22 @@ public class InteractableItemHighlight : MonoBehaviour, IPointerEnterHandler, IP
                 classroomController = Object.FindAnyObjectByType<ClassroomController>();
             }
         }
+        if (behindGymController == null)
+        {
+            behindGymController = GetComponentInParent<BehindGymController>();
+            if (behindGymController == null)
+            {
+                behindGymController = Object.FindAnyObjectByType<BehindGymController>();
+            }
+        }
+        if (libraryRooftopController == null)
+        {
+            libraryRooftopController = GetComponentInParent<LibraryRooftopController>();
+            if (libraryRooftopController == null)
+            {
+                libraryRooftopController = Object.FindAnyObjectByType<LibraryRooftopController>();
+            }
+        }
         EnsureOverlay();
     }
 
@@ -109,6 +127,8 @@ public class InteractableItemHighlight : MonoBehaviour, IPointerEnterHandler, IP
         if (controller != null) return controller.CanHighlightItems();
         if (greenhouseController != null) return greenhouseController.CanHighlightItems();
         if (classroomController != null) return classroomController.CanHighlightItems();
+        if (behindGymController != null) return behindGymController.CanHighlightItems();
+        if (libraryRooftopController != null) return libraryRooftopController.CanHighlightItems();
         return true;
     }
 
@@ -133,6 +153,14 @@ public class InteractableItemHighlight : MonoBehaviour, IPointerEnterHandler, IP
         else if (classroomController != null)
         {
             classroomController.PlayHoverSound();
+        }
+        else if (behindGymController != null)
+        {
+            behindGymController.PlayHoverSound();
+        }
+        else if (libraryRooftopController != null)
+        {
+            libraryRooftopController.PlayHoverSound();
         }
 
         SetHighlight(true);

@@ -907,7 +907,11 @@ public class FestivalCourtyardController : MonoBehaviour
             bgmSource.Stop();
         }
 
-        if (Application.CanStreamedLevelBeLoaded("MenuScreen"))
+        if (Application.CanStreamedLevelBeLoaded(BehindGymController.SCENE_NAME))
+        {
+            SceneManager.LoadScene(BehindGymController.SCENE_NAME);
+        }
+        else if (Application.CanStreamedLevelBeLoaded("MenuScreen"))
         {
             SceneManager.LoadScene("MenuScreen");
         }

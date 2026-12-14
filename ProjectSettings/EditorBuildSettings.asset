@@ -29,6 +29,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/FestivalCourtyardScene.unity
     guid: 79564de85937c704db08db81edc4555d
+  - enabled: 1
+    path: Assets/Scenes/BehindGymScene.unity
+    guid: 4a9536b8854b31140a879cf3d766c332
+  - enabled: 1
+    path: Assets/Scenes/LibraryRooftopScene.unity
+    guid: 728f8cff1d58035489802e5f2055cc6e
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

@@ -161,6 +161,56 @@ public class NotebookMenu : MonoBehaviour
             clueCount++;
             notes.Add("<b><color=#6A2B36>[ELARA_SPEECH]</color></b>\nElara told Felix to record tonight's stage: \"Something that will make people angry first, and honest second.\"");
         }
+        if (PlayerPrefs.GetInt(BehindGymController.CLUE_DYLAN_ALIBI, 0) == 1)
+        {
+            clueCount++;
+            notes.Add("<b><color=#1F4E78>[DYLAN_ALIBI]</color></b>\nDylan answered before anyone asked. His timeline will not match later.");
+        }
+        if (PlayerPrefs.GetInt(BehindGymController.CLUE_DOCUMENT_STAKES, 0) == 1)
+        {
+            clueCount++;
+            notes.Add("<b><color=#6A2B36>[DOCUMENT_STAKES]</color></b>\n\"Who it could hurt.\" The missing document involves more than Noah.");
+        }
+        if (PlayerPrefs.GetInt(BehindGymController.PREF_NOAH_HEAT, 0) > 0)
+        {
+            clueCount++;
+            notes.Add("<b><color=#7A2A1A>[NOAH_HEAT]</color></b>\nPressed Noah during the argument (\"Stay out of it\"). He stays guarded, yet slips under pressure.");
+        }
+        if (BehindGymController.DocumentCornerTaken || GameInventory.Items.Contains("Document Corner"))
+        {
+            clueCount++;
+            notes.Add("<b><color=#1D5944>[DOCUMENT CORNER]</color></b>\nTorn corner under the gym bench bearing a signature line and \"...ncil\".");
+        }
+        if (PlayerPrefs.GetInt(LibraryRooftopController.CLUE_BLUE_417, 0) == 1)
+        {
+            clueCount++;
+            notes.Add("<b><color=#183B73>[BLUE_417]</color></b>\nMessage on Elara's phone: \"4:17. Where it all began. Don't.\" She cut off mid-sentence right after.");
+        }
+        if (PlayerPrefs.GetInt(LibraryRooftopController.CLUE_REN_SLIP, 0) == 1)
+        {
+            clueCount++;
+            notes.Add("<b><color=#1F4E78>[REN_SLIP]</color></b>\nRen knew Elara's exact window seat (east aisle, third table) while claiming they had never met.");
+        }
+        if (PlayerPrefs.GetInt(LibraryRooftopController.CLUE_LEDGER_LILY, 0) == 1)
+        {
+            clueCount++;
+            notes.Add("<b><color=#6A2B36>[LEDGER_LILY]</color></b>\nElara still owes Oliver a missing 3-year-old school ledger. Lily stood behind the stacks with two cups of tea and said nothing.");
+        }
+        if (PlayerPrefs.GetInt(LibraryRooftopController.FLAG_ADRIAN_CRACK, 0) == 1)
+        {
+            clueCount++;
+            notes.Add("<b><color=#7A2A1A>[ADRIAN_CRACK]</color></b>\nPressed Adrian on the omitted line: \"...She asked me not to tell anyone. I'm not ready to say it yet.\"");
+        }
+        if (PlayerPrefs.GetInt(LibraryRooftopController.FLAG_ADRIAN_LIE, 0) == 1)
+        {
+            clueCount++;
+            notes.Add("<b><color=#7A2A1A>[ADRIAN_LIE]</color></b>\nPressed Adrian on what Elara said next, and he shut down: \"That's all she said.\"");
+        }
+        if (LibraryRooftopController.OverdueSlipTaken || GameInventory.Items.Contains("Overdue Ledger Slip"))
+        {
+            clueCount++;
+            notes.Add("<b><color=#4A443C>[OVERDUE LEDGER SLIP]</color></b>\nLibrary slip naming a bound school ledger, three years old, never returned.");
+        }
 
         if (clueCountBadgeText != null)
         {
@@ -174,9 +224,12 @@ public class NotebookMenu : MonoBehaviour
                 : "<color=#7D6D5E><i>No clues logged yet.\nObserve scenes and dialogue choices carefully.</i></color>";
         }
 
-        bool inCourtyard = SceneManager.GetActiveScene().name == FestivalCourtyardController.SCENE_NAME ||
-                           FestivalCourtyardController.CardTaken ||
-                           GameInventory.Items.Contains("Festival Schedule Card");
+        bool inLibraryRooftop = SceneManager.GetActiveScene().name == LibraryRooftopController.SCENE_NAME;
+        bool inBehindGym = SceneManager.GetActiveScene().name == BehindGymController.SCENE_NAME;
+        bool inCourtyard = !inLibraryRooftop && !inBehindGym &&
+                           (SceneManager.GetActiveScene().name == FestivalCourtyardController.SCENE_NAME ||
+                            FestivalCourtyardController.CardTaken ||
+                            GameInventory.Items.Contains("Festival Schedule Card"));
         bool hasCard = FestivalCourtyardController.CardTaken || GameInventory.Items.Contains("Festival Schedule Card");
         bool highlighted = PlayerPrefs.GetInt(FestivalCourtyardController.CLUE_ORIGINAL_SCHEDULE, 0) == 1;
 
@@ -219,7 +272,38 @@ public class NotebookMenu : MonoBehaviour
             string evStatus = "Inspect objects and take key items to cross-check details here.";
             Color evColor = new Color(0.45f, 0.38f, 0.32f, 1f);
 
-            if (ClassroomController.SheetTaken || GameInventory.Items.Contains("Lantern Committee Sheet") || ClassroomController.SheetSigned)
+            if (inLibraryRooftop || LibraryRooftopController.OverdueSlipTaken || LibraryRooftopController.RooftopKeyTaken)
+            {
+                if (LibraryRooftopController.OverdueSlipTaken || GameInventory.Items.Contains("Overdue Ledger Slip"))
+                {
+                    evSprite = "item_overdue_ledger_slip";
+                    evStatus = "<b>Overdue Ledger Slip</b> — Bound school ledger, three years old, never returned.";
+                    evColor = new Color(0.32f, 0.24f, 0.16f, 1f);
+                }
+                else if (LibraryRooftopController.RooftopKeyTaken || GameInventory.Items.Contains("Rooftop Key"))
+                {
+                    evSprite = "item_rooftop_key";
+                    evStatus = LibraryRooftopController.StairwellUnlocked
+                        ? "<b>Rooftop Key</b> — Unlocked the library stairwell door to the roof."
+                        : "<b>Rooftop Key</b> — Taken from behind Oliver's desk. Opens the stairwell door.";
+                    evColor = new Color(0.32f, 0.24f, 0.16f, 1f);
+                }
+                else
+                {
+                    evStatus = "Check the hook behind Oliver's library desk and the overdue slip on his desk.";
+                }
+            }
+            else if (BehindGymController.DocumentCornerTaken || GameInventory.Items.Contains("Document Corner"))
+            {
+                evSprite = "item_document_corner";
+                evStatus = "<b>Document Corner</b> — Signature line and the letters \"...ncil\", dropped under the gym bench.";
+                evColor = new Color(0.32f, 0.24f, 0.16f, 1f);
+            }
+            else if (inBehindGym)
+            {
+                evStatus = "Inspect behind the gym for whatever dropped during Noah and Elara's argument.";
+            }
+            else if (ClassroomController.SheetTaken || GameInventory.Items.Contains("Lantern Committee Sheet") || ClassroomController.SheetSigned)
             {
                 evSprite = "item_lantern_sheet";
                 evStatus = ClassroomController.SheetSigned

@@ -629,7 +629,11 @@ public class SaveArchiveMenu : MonoBehaviour
                     ? "Chapter I \u2014 The Greenhouse"
                     : (activeScene == "GreenhouseInteriorScene"
                         ? "Chapter I \u2014 Inside the Greenhouse"
-                        : (activeScene == "ClassroomScene" ? "Chapter I \u2014 Classroom, Morning" : "First Day of School")));
+                        : (activeScene == "ClassroomScene"
+                            ? "Chapter I \u2014 Classroom, Morning"
+                            : (activeScene == "FestivalCourtyardScene"
+                                ? "Chapter I \u2014 Festival Preparations"
+                                : (activeScene == "BehindGymScene" ? "Chapter I \u2014 Behind the Gym" : (activeScene == "LibraryRooftopScene" ? "Chapter I \u2014 The Library and Rooftop" : "First Day of School"))))));
             string chapterName = prologue != null ? prologue.CurrentSaveChapterName : defaultChapter;
             string slotPrefix = (globalSlot + 1).ToString("D2");
             string saveTitle = $"{slotPrefix}. {chapterName}";
